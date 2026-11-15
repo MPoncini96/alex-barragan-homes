@@ -58,8 +58,7 @@ export default function Gallery({ s }: { s: Settings }) {
         <Stat big={a.replyPromise} small="Alex's reply-time promise" />
         <Stat big="EN · ES" small="Fully bilingual service" />
         <Stat big={c.teamYears} small={`${c.teamName} experience`} />
-        <Stat big={c.teamLeadSales} small={`Homes sold by team lead ${c.teamLeadName}, last 5 yrs*`} />
-        <p style={{ gridColumn: "1 / -1", margin: 0, fontSize: 13, color: "var(--muted)" }}>*{c.statFootnote}</p>
+        <Stat big={c.teamLeadSales} small={`Homes sold by team lead ${c.teamLeadName}, last 5 yrs`} />
       </section>
 
       <section style={{ ...wrap, padding: "112px 32px" }}>

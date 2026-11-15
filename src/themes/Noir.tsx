@@ -54,9 +54,8 @@ export default function Noir({ s }: { s: Settings }) {
         <div style={{ ...wrap, padding: "56px 32px", display: "grid", gridTemplateColumns: fit(220), gap: 32, textAlign: "center" }}>
           <p style={{ gridColumn: "1 / -1", margin: 0, fontSize: 12, letterSpacing: ".3em", textTransform: "uppercase", color: "var(--muted)" }}>The team behind Alex · {c.teamName}, {c.brokerageName.replace(" Services", "")}</p>
           <Stat big={c.teamYears} small="Team experience in the Valley" />
-          <Stat big={c.teamLeadSales} small="Homes sold by the team lead, last 5 yrs*" />
+          <Stat big={c.teamLeadSales} small="Homes sold by the team lead, last 5 yrs" />
           <Stat big="English · Español" small="Fully bilingual service" size={40} />
-          <p style={{ gridColumn: "1 / -1", margin: 0, fontSize: 12, color: "var(--muted)" }}>*{c.statFootnote}</p>
         </div>
       </section>
 

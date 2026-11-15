@@ -450,7 +450,6 @@ function CompliancePanel({ draft, update, isAdmin }: { draft: Settings; update: 
       {f("officeAddress", "Office address")}
       {f("teamYears", "Team experience stat")}
       {f("teamLeadSales", "Team lead sales stat")}
-      {f("statFootnote", "Stat footnote", true)}
       {f("listingDisclaimer", "Listing disclaimer", true)}
       {f("reviewLabel", "Review label")}
       {isAdmin && (

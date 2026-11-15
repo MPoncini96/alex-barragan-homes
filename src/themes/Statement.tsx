@@ -100,14 +100,13 @@ export default function Statement({ s }: { s: Settings }) {
             Part of {c.teamName} at {broker}, led by {c.teamLeadName}. <a href={c.teamUrl} style={{ fontWeight: 700 }}>Meet the team →</a>
           </p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 16, borderTop: "3px solid var(--ink)", paddingTop: 24 }}>
-            {[[a.replyPromise.replace(/\s/g, ""), "Reply-time promise"], ["EN/ES", "Bilingual service"], [c.teamLeadSales, "Sales by team lead, last 5 yrs*"]].map(([b, sm]) => (
+            {[[a.replyPromise.replace(/\s/g, ""), "Reply-time promise"], ["EN/ES", "Bilingual service"], [c.teamLeadSales, "Sales by team lead, last 5 yrs"]].map(([b, sm]) => (
               <div key={sm}>
                 <p style={{ margin: 0, fontSize: "clamp(28px, 3.5vw, 44px)", fontWeight: 900, letterSpacing: "-.04em" }}>{b}</p>
                 <p style={{ margin: "4px 0 0", fontSize: 14, fontWeight: 600, color: "var(--muted)" }}>{sm}</p>
               </div>
             ))}
           </div>
-          <p style={{ margin: "16px 0 0", fontSize: 13, color: "var(--muted)" }}>*{c.statFootnote}</p>
         </div>
       </section>
 

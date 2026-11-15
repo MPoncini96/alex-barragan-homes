@@ -56,12 +56,12 @@ export default function Valley({ s }: { s: Settings }) {
           <h2 style={{ ...h2, fontSize: 54, lineHeight: 1.08, marginBottom: 24 }}>Your neighbor in the real estate business.</h2>
           <p style={{ margin: "0 0 32px", fontSize: 18, lineHeight: 1.75, color: "var(--muted)", whiteSpace: "pre-line" }}>{a.bio}</p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 40 }}>
-            {[["EN · ES", "Hablamos español"], [c.teamYears, `${c.teamName} experience`], [c.teamLeadSales, "Sales by team lead, last 5 yrs*"]].map(([b, sm]) => (
+            {[["EN · ES", "Hablamos español"], [c.teamYears, `${c.teamName} experience`], [c.teamLeadSales, "Sales by team lead, last 5 yrs"]].map(([b, sm]) => (
               <div key={sm}><p style={{ margin: 0, fontFamily: serif, fontSize: 44, color: "var(--accent)" }}>{b}</p><p style={{ margin: "2px 0 0", fontSize: 15, color: "var(--muted)" }}>{sm}</p></div>
             ))}
           </div>
           <p style={{ margin: "24px 0 0", fontSize: 14, color: "var(--muted)" }}>
-            Alex is part of {c.teamName} at {broker}. *{c.statFootnote} <a href={c.teamUrl} style={{ fontWeight: 600 }}>Meet the team →</a>
+            Alex is part of {c.teamName} at {broker}. <a href={c.teamUrl} style={{ fontWeight: 600 }}>Meet the team →</a>
           </p>
         </div>
       </section>
