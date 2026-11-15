@@ -1,0 +1,84 @@
+export const THEME_IDS = ["noir", "gallery", "estate", "statement", "valley"] as const;
+export type ThemeId = (typeof THEME_IDS)[number];
+
+export function isThemeId(v: unknown): v is ThemeId {
+  return typeof v === "string" && (THEME_IDS as readonly string[]).includes(v);
+}
+
+export type Listing = {
+  id: string;
+  address: string;
+  area: string;
+  price: string;
+  beds: string;
+  baths: string;
+  sqft: string;
+  status: string; // "For sale" | "New" | "Pending" | "Sold" ...
+  photo: string | null;
+  url: string;
+};
+
+export type Area = {
+  id: string;
+  name: string;
+  blurb: string;
+  photo: string | null;
+};
+
+export type Review = {
+  id: string;
+  quote: string;
+  name: string;
+};
+
+export type Settings = {
+  /** Version id of the saved snapshot this came from ("default" if never saved). */
+  versionId: string;
+  updatedAt: string;
+  updatedBy: string;
+  theme: ThemeId;
+  /** Per-theme color overrides. Missing keys fall back to the theme's defaults. */
+  colors: Partial<Record<ThemeId, Record<string, string>>>;
+  agent: {
+    name: string;
+    phone: string;
+    email: string;
+    bio: string;
+    replyPromise: string;
+    interoProfileUrl: string;
+  };
+  photos: {
+    hero: string | null;
+    headshot: string | null;
+    lifestyle: string | null;
+    sold: string | null;
+  };
+  listings: Listing[];
+  areas: Area[];
+  reviews: Review[];
+  /** Admin-only fields: licensing, brokerage and attributed team stats. */
+  compliance: {
+    agentDre: string;
+    brokerageName: string;
+    brokerageDre: string;
+    brokerageUrl: string;
+    teamName: string;
+    teamUrl: string;
+    teamLeadName: string;
+    officeAddress: string;
+    teamYears: string;
+    teamLeadSales: string;
+    statFootnote: string;
+    listingDisclaimer: string;
+    reviewLabel: string;
+  };
+};
+
+export type Role = "admin" | "editor";
+
+export type VersionInfo = {
+  id: string;
+  updatedAt: string;
+  updatedBy: string;
+  theme: ThemeId;
+};

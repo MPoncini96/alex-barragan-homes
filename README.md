@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Alex Barragan Homes
 
-## Getting Started
+Website for Alex Barragan, real estate agent with Team Barragan at Intero Real Estate (Tracy, CA).
+Next.js 16 on Vercel. One set of content, five switchable designs, and a phone-friendly portal at `/admin`.
 
-First, run the development server:
+## What's here
+
+| Path | What it is |
+|---|---|
+| `/` | The live site, in whichever design is published |
+| `/preview/noir` … `/preview/valley` | Any design with the current content (not indexed) |
+| `/admin` | Portal: pick a design, change colors, upload photos, edit text, listings, neighborhoods and reviews, then **Publish** |
+| `/privacy` | Privacy policy (starter template, have Intero review it) |
+| `/api/lead` | Form submissions → email to Alex (Resend) |
+
+**Designs:** Noir, Gallery, Estate, Statement, Valley (`src/themes/`). Each remembers its own colors.
+
+**Roles:** `ADMIN_PASSWORD` (Matthew) can edit everything, including licensing/brokerage fields and team stats, and can restore old versions from **History**. `EDITOR_PASSWORD` (Alex) can edit everything except those locked fields.
+
+**Storage:** every publish is saved as a snapshot in Vercel Blob (`settings/v-<time>.json`, last 50 kept). Photos go to `photos/` in the same store, after being resized to 2400px and compressed in the browser.
+
+## Vercel setup (one time)
+
+1. **Import the repo:** vercel.com/new → import `MPoncini96/alex-barragan-homes` → Deploy.
+2. **Blob storage:** Project → **Storage** → Create → **Blob** → access **Public** → connect to this project (all environments). This adds `BLOB_READ_WRITE_TOKEN`.
+3. **Environment variables** (Project → Settings → Environment Variables), see `.env.example`:
+   - `ADMIN_PASSWORD`, `EDITOR_PASSWORD`: long, different passwords
+   - `SESSION_SECRET`: random 32+ characters (e.g. `openssl rand -base64 32`)
+   - `RESEND_API_KEY`, `LEAD_TO_EMAIL`: for lead emails (free account at resend.com). Until then, leads are still logged in Vercel → Logs.
+   - `LEAD_FROM_EMAIL`: after verifying the domain in Resend
+4. **Redeploy** (Deployments → ⋯ → Redeploy) so the new variables take effect.
+5. When Alex buys **alexbarraganhomes.com**: Project → Settings → Domains → add it, then set `SITE_LIVE=true` and redeploy so Google can index it.
+
+## Before launch
+
+- Fill every `[bracketed]` placeholder in the portal (phone, email, bio, DRE numbers, listings, reviews).
+- Have Juan confirm the team stats (20+ years, 169 sales), and get his or Intero's OK to use team listings and reviews.
+- Have Intero's office approve the site (logo and disclaimer rules) and review `/privacy`.
+
+## Local development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # set ADMIN_PASSWORD / EDITOR_PASSWORD at least
+npm run dev                  # http://localhost:3000 and /admin
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Without `BLOB_READ_WRITE_TOKEN`, the portal saves to `.data/` and `public/uploads/` (both gitignored). Uploaded photos show up under `npm run dev`, but not under `npm start`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Later
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Text alerts for leads (Twilio), wired up in `src/app/api/lead/route.ts`
+- Neighborhood pages for SEO, Spanish version, IDX listing search

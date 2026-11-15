@@ -1,26 +1,87 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+}
+body {
+  -webkit-font-smoothing: antialiased;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+img {
+  max-width: 100%;
+}
+
+/* Visually hidden (screen-reader only) */
+.sr {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Photo slots: placeholders until a photo is uploaded */
+.ph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.ph > span {
+  padding: 8px 14px;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* ---------- Noir ---------- */
+.t-noir a { color: var(--accent); }
+.t-noir a:hover { color: #e3cb98; }
+.t-noir .ph { background-color: #262421; background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.035) 0 2px, transparent 2px 16px); }
+.t-noir .ph > span { font-family: Jost, sans-serif; font-weight: 500; letter-spacing: .2em; color: rgba(255,255,255,.78); background: rgba(0,0,0,.5); }
+.t-noir input, .t-noir select, .t-noir textarea { font: 400 15px Jost, sans-serif; }
+
+/* ---------- Gallery ---------- */
+.t-gallery a { color: var(--ink); }
+.t-gallery a:hover { color: #555; }
+.t-gallery .ph { background-color: #eceae6; background-image: repeating-linear-gradient(135deg, rgba(0,0,0,.035) 0 2px, transparent 2px 16px); }
+.t-gallery .ph > span { font-family: 'Hanken Grotesk', sans-serif; font-weight: 600; letter-spacing: .16em; color: #3a3a3a; background: rgba(255,255,255,.85); }
+.t-gallery input, .t-gallery select, .t-gallery textarea { font: 400 16px 'Hanken Grotesk', sans-serif; }
+
+/* ---------- Estate ---------- */
+.t-estate a { color: var(--accent); }
+.t-estate a:hover { color: var(--brass); }
+.t-estate .ph { background-color: #d9d6cf; background-image: repeating-linear-gradient(135deg, rgba(28,43,69,.06) 0 2px, transparent 2px 16px); }
+.t-estate .ph > span { font-family: 'Work Sans', sans-serif; font-weight: 600; color: #1c2b45; background: rgba(255,255,255,.85); }
+.t-estate input, .t-estate select, .t-estate textarea { font: 400 16px 'Work Sans', sans-serif; }
+
+/* ---------- Statement ---------- */
+.t-statement a { color: var(--ink); }
+.t-statement a:hover { color: #444; }
+.t-statement .ph { background-color: #dad8d3; background-image: repeating-linear-gradient(135deg, rgba(0,0,0,.05) 0 2px, transparent 2px 16px); }
+.t-statement .ph > span { font-family: Archivo, sans-serif; font-weight: 600; letter-spacing: .16em; color: #0e0e0e; background: rgba(255,255,255,.88); }
+.t-statement .ph.dk { background-color: #262626; background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.04) 0 2px, transparent 2px 16px); }
+.t-statement .ph.dk > span { color: #f2f0eb; background: rgba(0,0,0,.55); }
+.t-statement input, .t-statement select, .t-statement textarea { font: 500 17px Archivo, sans-serif; }
+@media (max-width: 720px) {
+  .t-statement .st-hero { grid-column: auto !important; min-height: 320px !important; }
+}
+
+/* ---------- Valley ---------- */
+.t-valley a { color: var(--accent); }
+.t-valley a:hover { color: var(--clay); }
+.t-valley .ph { background-color: #d8d0c3; background-image: repeating-linear-gradient(135deg, rgba(63,74,51,.06) 0 2px, transparent 2px 16px); }
+.t-valley .ph > span { font-family: 'DM Sans', sans-serif; font-weight: 600; letter-spacing: .16em; color: #2b2a26; background: rgba(255,255,255,.85); border-radius: 999px; }
+.t-valley input, .t-valley select, .t-valley textarea { font: 400 16px 'DM Sans', sans-serif; }
+
+@media (max-width: 640px) {
+  header nav { gap: 14px 20px !important; }
 }
