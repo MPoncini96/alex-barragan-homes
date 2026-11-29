@@ -6,7 +6,7 @@ import { Honeypot } from "./site-parts";
 type Status = "idle" | "sending" | "done" | "error";
 
 /**
- * Wraps a theme's form markup and posts it to /api/lead.
+ * Wraps a theme's form markup and posts it to /api/lead (or a configured endpoint).
  * The theme decides the look; this only handles submit and the status line.
  */
 export function LeadForm({
@@ -60,7 +60,7 @@ export function LeadForm({
       const subject = kind === "valuation" ? "Home valuation request" : "Website lead";
       const body = Object.entries(payload)
         .map(([k, v]) => `${k}: ${String(v)}`)
-        .join("\\n");
+        .join("\n");
       window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       setStatus("done");
       form.reset();
@@ -81,7 +81,7 @@ export function LeadForm({
           role="status"
           style={{ flexBasis: "100%", gridColumn: "1 / -1", margin: "4px 0 0", fontSize: 15, ...statusStyle }}
         >
-          {status === "sending" ? "Sending…" : status === "done" ? doneText : error}
+          {status === "sending" ? "Sending..." : status === "done" ? doneText : error}
         </p>
       )}
     </form>
