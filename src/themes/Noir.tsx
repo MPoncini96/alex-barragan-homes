@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import type { Settings } from "@/lib/types";
 import { LeadForm } from "@/components/LeadForm";
 import { Ph, ThemeFonts, fit, mailHref, telHref } from "@/components/site-parts";
+import { isPlaceholder } from "@/lib/defaults";
 import { THEMES, colorVars } from "./meta";
 
 const serif = "'Cormorant Garamond', serif";
@@ -162,7 +163,7 @@ export default function Noir({ s }: { s: Settings }) {
           <div>
             <p style={{ margin: 0, fontFamily: serif, fontSize: 22, letterSpacing: ".24em", color: "var(--ink)" }}>{a.name.toUpperCase()}</p>
             <p style={{ margin: 0 }}>Real Estate Agent · DRE #{c.agentDre}</p>
-            <p style={{ margin: 0 }}>{c.teamName} · {c.brokerageName} · DRE #{c.brokerageDre}</p>
+            <p style={{ margin: 0 }}>{c.teamName} · {c.brokerageName}{!isPlaceholder(c.brokerageDre) && <> · DRE #{c.brokerageDre}</>}</p>
             <p style={{ margin: 0 }}>{c.officeAddress}</p>
           </div>
           <div style={{ maxWidth: 420 }}>

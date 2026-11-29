@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import type { Settings } from "@/lib/types";
 import { LeadForm } from "@/components/LeadForm";
 import { Ph, ThemeFonts, fit, mailHref, telHref } from "@/components/site-parts";
+import { isPlaceholder } from "@/lib/defaults";
 import { THEMES, colorVars } from "./meta";
 
 const serif = "'Bodoni Moda', serif";
@@ -182,7 +183,7 @@ export default function Estate({ s }: { s: Settings }) {
           <div>
             <p style={{ margin: 0, fontFamily: serif, fontSize: 24, color: cream }}>{a.name}</p>
             <p style={{ margin: 0 }}>Real Estate Agent · DRE #{c.agentDre}</p>
-            <p style={{ margin: 0 }}>{c.teamName} · {c.brokerageName} · DRE #{c.brokerageDre}</p>
+            <p style={{ margin: 0 }}>{c.teamName} · {c.brokerageName}{!isPlaceholder(c.brokerageDre) && <> · DRE #{c.brokerageDre}</>}</p>
             <p style={{ margin: 0 }}>{c.officeAddress}</p>
           </div>
           <div style={{ maxWidth: 420 }}>

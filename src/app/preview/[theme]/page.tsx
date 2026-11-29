@@ -23,7 +23,7 @@ export default async function PreviewPage({ params }: PageProps<"/preview/[theme
         {THEME_IDS.map((t) => (
           <a key={t} href={`/preview/${t}`} style={{ color: t === theme ? "#C9A96E" : "#bbb" }}>{THEMES[t].name}</a>
         ))}
-        <a href="/admin" style={{ color: "#bbb" }}>Back to portal →</a>
+        <span style={{ color: "#888" }}>Static preview (editing disabled on this host)</span>
       </div>
       <SiteRenderer s={s} theme={theme} />
     </main>

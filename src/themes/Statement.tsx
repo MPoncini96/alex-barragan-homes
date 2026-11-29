@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import type { Settings } from "@/lib/types";
 import { LeadForm } from "@/components/LeadForm";
 import { Ph, ThemeFonts, fit, mailHref, telHref } from "@/components/site-parts";
+import { isPlaceholder } from "@/lib/defaults";
 import { THEMES, colorVars } from "./meta";
 
 const font = "Archivo, sans-serif";
@@ -165,7 +166,7 @@ export default function Statement({ s }: { s: Settings }) {
         <div style={{ ...wrap, padding: "40px 32px", display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 20, fontSize: 14, lineHeight: 1.7 }}>
           <div>
             <p style={{ margin: 0, color: "#fff", fontWeight: 900, fontSize: 18 }}>{a.name.toUpperCase()}<Dot /></p>
-            <p style={{ margin: 0 }}>Real Estate Agent · DRE #{c.agentDre} · {c.teamName} · {c.brokerageName} · DRE #{c.brokerageDre} · {c.officeAddress}</p>
+            <p style={{ margin: 0 }}>Real Estate Agent · DRE #{c.agentDre} · {c.teamName} · {c.brokerageName}{!isPlaceholder(c.brokerageDre) && <> · DRE #{c.brokerageDre}</>} · {c.officeAddress}</p>
           </div>
           <p style={{ margin: 0 }}>
             Equal Housing Opportunity · <a href={c.teamUrl} style={{ color: "#fff" }}>{c.teamName}</a> · <a href={a.interoProfileUrl} style={{ color: "#fff" }}>Alex&apos;s Intero profile</a> · <a href="/privacy" style={{ color: "#fff" }}>Privacy</a>

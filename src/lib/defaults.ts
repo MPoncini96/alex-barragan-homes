@@ -37,7 +37,7 @@ export const DEFAULT_SETTINGS: Settings = {
     { id: "r3", quote: "[Team Barragan client review #3]", name: "[Client name]" },
   ],
   compliance: {
-    agentDre: "[XXXXXXXX]",
+    agentDre: "02451273",
     brokerageName: "Intero Real Estate Services",
     brokerageDre: "[Brokerage]",
     brokerageUrl: "https://www.intero.com",

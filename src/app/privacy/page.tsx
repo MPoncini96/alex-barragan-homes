@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getPublishedSettings } from "@/lib/settings";
+import { isPlaceholder } from "@/lib/defaults";
 
 export const metadata: Metadata = { title: "Privacy policy" };
 
@@ -32,7 +33,7 @@ export default async function Privacy() {
       <p style={p}>If you give us your mobile number, you agree we may text you about your inquiry. Message and data rates may apply. Reply STOP to opt out at any time.</p>
 
       <h2 style={h}>Contact</h2>
-      <p style={p}>{a.name} · {a.phone} · {a.email}<br />Real Estate Agent, DRE #{c.agentDre} · {c.brokerageName}, DRE #{c.brokerageDre}</p>
+      <p style={p}>{a.name} · {a.phone} · {a.email}<br />Real Estate Agent, DRE #{c.agentDre} · {c.brokerageName}{!isPlaceholder(c.brokerageDre) && <>, DRE #{c.brokerageDre}</>}</p>
 
       <p style={{ ...p, marginTop: 40, fontSize: 13, color: "#666" }}>Equal Housing Opportunity.</p>
     </main>

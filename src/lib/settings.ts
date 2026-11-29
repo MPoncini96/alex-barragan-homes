@@ -1,16 +1,12 @@
 import "server-only";
-import { cacheLife, cacheTag } from "next/cache";
 import { DEFAULT_SETTINGS } from "./defaults";
 import { readLatest } from "./storage";
 import type { Settings } from "./types";
 
 export const SETTINGS_TAG = "site-settings";
 
-/** Published settings for the public site. Cached; refreshed when the portal saves. */
+/** Published settings for the public site. (Static export: baked at build time.) */
 export async function getPublishedSettings(): Promise<Settings> {
-  "use cache";
-  cacheTag(SETTINGS_TAG);
-  cacheLife("max");
   try {
     return (await readLatest()) ?? DEFAULT_SETTINGS;
   } catch (err) {

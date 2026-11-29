@@ -30,22 +30,38 @@ export function LeadForm({
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
-    if (window.location.pathname.startsWith("/admin")) {
-      setStatus("error");
-      setError("Preview only. Forms work on the live site.");
-      return;
-    }
     setStatus("sending");
     setError("");
     const data = Object.fromEntries(new FormData(form).entries());
+    const payload = { ...data, kind, theme, page: window.location.href };
+
+    const endpoint = process.env.NEXT_PUBLIC_LEAD_ENDPOINT;
+    if (endpoint) {
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(json.error || "Something went wrong. Please call or text instead.");
+        setStatus("done");
+        form.reset();
+      } catch (err) {
+        setStatus("error");
+        setError(err instanceof Error ? err.message : "Something went wrong.");
+      }
+      return;
+    }
+
+    // No backend on static hosting: fall back to the visitor's email client.
     try {
-      const res = await fetch("/api/lead", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, kind, theme, page: window.location.href }),
-      });
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(json.error || "Something went wrong. Please call or text instead.");
+      const to = "alex@alexbarraganhomes.com";
+      const subject = kind === "valuation" ? "Home valuation request" : "Website lead";
+      const body = Object.entries(payload)
+        .map(([k, v]) => `${k}: ${String(v)}`)
+        .join("\\n");
+      window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       setStatus("done");
       form.reset();
     } catch (err) {
