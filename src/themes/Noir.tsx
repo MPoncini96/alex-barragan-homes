@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Settings } from "@/lib/types";
 import { LeadForm } from "@/components/LeadForm";
+import { OpenHouses } from "@/components/OpenHouses";
 import { Ph, ThemeFonts, fit, mailHref, telHref } from "@/components/site-parts";
 import { isPlaceholder } from "@/lib/defaults";
 import { THEMES, colorVars } from "./meta";
@@ -115,6 +116,8 @@ export default function Noir({ s }: { s: Settings }) {
           <button type="submit" style={{ ...btnSolid, padding: "18px 36px" }}>Get my valuation</button>
         </LeadForm>
       </section>
+
+      <OpenHouses s={s} h2={h2} wrapWidth={1280} />
 
       <section id="areas" style={{ ...wrap, paddingBottom: 120 }}>
         <h2 style={{ ...h2, marginBottom: 48 }}>Neighborhoods</h2>

@@ -40,3 +40,13 @@ To remove access: delete him as a collaborator (and revoke the OAuth app under h
 - Clearing a photo in the CMS shows the design's placeholder again; clearing a color uses the design default.
 - The old Vercel-based portal (`_admin`, password env vars, Vercel Blob) was removed. `@vercel/blob` is still
   in package.json only to keep package-lock in sync for `npm ci`; remove it with `npm uninstall @vercel/blob` when online.
+
+## Open houses near Manteca
+
+`src/components/OpenHouses.tsx` shows one card per city, linking to Intero's own open-house search
+(`intero.com/realestate/search/city/<City>/CA/open-houses`). Alex can add/remove cities, change the
+heading/intro, or hide the section in /admin/ → *Open houses near Manteca*.
+
+We link out instead of copying listings onto the site: displaying MLS listings on Alex's own site
+requires an IDX feed with the MLS's attribution/refresh rules. If Intero or the MLS gives Alex an IDX
+widget, swap it into this component (it's a script/iframe embed, which works on GitHub Pages).

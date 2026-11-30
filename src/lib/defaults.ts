@@ -36,6 +36,28 @@ export const DEFAULT_SETTINGS: Settings = {
     { id: "r2", quote: "[Team Barragan client review #2]", name: "[Client name]" },
     { id: "r3", quote: "[Team Barragan client review #3]", name: "[Client name]" },
   ],
+  openHouses: {
+    enabled: true,
+    title: "Open houses near Manteca",
+    intro: "This weekend's Intero open houses within about 30 miles — from Lodi and Stockton to Tracy, Modesto and Patterson. Pick a city to see the current list, then text me and I'll meet you there.",
+    cities: [
+      { name: "Manteca", miles: "0" },
+      { name: "Lathrop", miles: "6" },
+      { name: "Ripon", miles: "7" },
+      { name: "Salida", miles: "11" },
+      { name: "Escalon", miles: "12" },
+      { name: "Stockton", miles: "13" },
+      { name: "Tracy", miles: "14" },
+      { name: "Modesto", miles: "16" },
+      { name: "Riverbank", miles: "18" },
+      { name: "Ceres", miles: "20" },
+      { name: "Mountain House", miles: "22" },
+      { name: "Oakdale", miles: "22" },
+      { name: "Lodi", miles: "26" },
+      { name: "Turlock", miles: "28" },
+      { name: "Patterson", miles: "30" },
+    ],
+  },
   compliance: {
     agentDre: "02451273",
     brokerageName: "Intero Real Estate Services",
@@ -67,6 +89,11 @@ export function normalizeSettings(raw: unknown): Settings {
     listings: Array.isArray(r.listings) ? r.listings : d.listings,
     areas: Array.isArray(r.areas) ? r.areas : d.areas,
     reviews: Array.isArray(r.reviews) ? r.reviews : d.reviews,
+    openHouses: {
+      ...d.openHouses,
+      ...(r.openHouses ?? {}),
+      cities: Array.isArray(r.openHouses?.cities) ? r.openHouses.cities : d.openHouses.cities,
+    },
     theme: r.theme ?? d.theme,
   };
 }

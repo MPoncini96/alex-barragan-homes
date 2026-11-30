@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Settings } from "@/lib/types";
 import { LeadForm } from "@/components/LeadForm";
+import { OpenHouses } from "@/components/OpenHouses";
 import { Ph, ThemeFonts, fit, mailHref, telHref } from "@/components/site-parts";
 import { isPlaceholder } from "@/lib/defaults";
 import { THEMES, colorVars } from "./meta";
@@ -109,6 +110,8 @@ export default function Estate({ s }: { s: Settings }) {
           </div>
         </div>
       </section>
+
+      <OpenHouses s={s} h2={h2} wrapWidth={1240} padTop={112} />
 
       <section id="areas" style={{ ...wrap, padding: "112px 32px" }}>
         <div style={{ textAlign: "center", marginBottom: 56 }}><p style={eyebrow}>Communities</p><h2 style={h2}>Where Alex works</h2></div>

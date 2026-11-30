@@ -85,3 +85,7 @@ img {
 @media (max-width: 640px) {
   header nav { gap: 14px 20px !important; }
 }
+
+/* Open-house city cards */
+.oh-card { transition: border-color .15s ease, transform .15s ease; }
+.oh-card:hover, .oh-card:focus-visible { border-color: var(--accent) !important; transform: translateY(-2px); }

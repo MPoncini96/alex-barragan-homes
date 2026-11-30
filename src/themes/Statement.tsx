@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Settings } from "@/lib/types";
 import { LeadForm } from "@/components/LeadForm";
+import { OpenHouses } from "@/components/OpenHouses";
 import { Ph, ThemeFonts, fit, mailHref, telHref } from "@/components/site-parts";
 import { isPlaceholder } from "@/lib/defaults";
 import { THEMES, colorVars } from "./meta";
@@ -110,6 +111,8 @@ export default function Statement({ s }: { s: Settings }) {
           </div>
         </div>
       </section>
+
+      <OpenHouses s={s} h2={{ fontSize: 56, fontWeight: 900, letterSpacing: "-.03em" }} wrapWidth={1400} />
 
       <section id="areas" style={{ ...wrap, paddingBottom: 112 }}>
         <div style={{ display: "grid", gridTemplateColumns: fit(300), gap: 24 }}>

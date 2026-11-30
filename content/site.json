@@ -119,5 +119,72 @@
       "quote": "[Team Barragan client review #3]",
       "name": "[Client name]"
     }
-  ]
+  ],
+  "openHouses": {
+    "enabled": true,
+    "title": "Open houses near Manteca",
+    "intro": "This weekend's Intero open houses within about 30 miles — from Lodi and Stockton to Tracy, Modesto and Patterson. Pick a city to see the current list, then text me and I'll meet you there.",
+    "cities": [
+      {
+        "name": "Manteca",
+        "miles": "0"
+      },
+      {
+        "name": "Lathrop",
+        "miles": "6"
+      },
+      {
+        "name": "Ripon",
+        "miles": "7"
+      },
+      {
+        "name": "Salida",
+        "miles": "11"
+      },
+      {
+        "name": "Escalon",
+        "miles": "12"
+      },
+      {
+        "name": "Stockton",
+        "miles": "13"
+      },
+      {
+        "name": "Tracy",
+        "miles": "14"
+      },
+      {
+        "name": "Modesto",
+        "miles": "16"
+      },
+      {
+        "name": "Riverbank",
+        "miles": "18"
+      },
+      {
+        "name": "Ceres",
+        "miles": "20"
+      },
+      {
+        "name": "Mountain House",
+        "miles": "22"
+      },
+      {
+        "name": "Oakdale",
+        "miles": "22"
+      },
+      {
+        "name": "Lodi",
+        "miles": "26"
+      },
+      {
+        "name": "Turlock",
+        "miles": "28"
+      },
+      {
+        "name": "Patterson",
+        "miles": "30"
+      }
+    ]
+  }
 }

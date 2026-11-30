@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Settings } from "@/lib/types";
 import { LeadForm } from "@/components/LeadForm";
+import { OpenHouses } from "@/components/OpenHouses";
 import { Ph, ThemeFonts, fit, mailHref, telHref } from "@/components/site-parts";
 import { isPlaceholder } from "@/lib/defaults";
 import { THEMES, colorVars } from "./meta";
@@ -119,6 +120,8 @@ export default function Gallery({ s }: { s: Settings }) {
           </LeadForm>
         </div>
       </section>
+
+      <OpenHouses s={s} h2={h2} radius={16} wrapWidth={1360} />
 
       <section id="areas" style={{ ...wrap, paddingBottom: 112 }}>
         <h2 style={{ ...h2, marginBottom: 32 }}>Explore the area</h2>

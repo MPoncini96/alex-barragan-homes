@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Settings } from "@/lib/types";
 import { LeadForm } from "@/components/LeadForm";
+import { OpenHouses } from "@/components/OpenHouses";
 import { Ph, ThemeFonts, fit, mailHref, telHref } from "@/components/site-parts";
 import { isPlaceholder } from "@/lib/defaults";
 import { THEMES, colorVars } from "./meta";
@@ -102,6 +103,8 @@ export default function Valley({ s }: { s: Settings }) {
         </div>
         <Ph src={p.lifestyle} label="Lifestyle photo · park or downtown" alt="Life in Tracy" style={{ flex: "1 1 460px", aspectRatio: "5 / 4", borderRadius: 24 }} />
       </section>
+
+      <OpenHouses s={s} h2={h2} radius={20} wrapWidth={1320} />
 
       <section id="areas" style={{ ...wrap, paddingBottom: 96 }}>
         <h2 style={{ ...h2, fontSize: 44, marginBottom: 28 }}>Neighborhood guides</h2>

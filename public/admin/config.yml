@@ -162,3 +162,19 @@ collections:
               - { name: id, widget: hidden }
               - { label: Quote, name: quote, widget: text }
               - { label: Client name, name: name, widget: string }
+          - label: Open houses near Manteca
+            name: openHouses
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Show this section, name: enabled, widget: boolean, default: true }
+              - { label: Heading, name: title, widget: string }
+              - { label: Intro text, name: intro, widget: text }
+              - label: Cities
+                name: cities
+                widget: list
+                summary: "{{fields.name}} · {{fields.miles}} mi"
+                hint: Each city links to Intero's open-house search for that city.
+                fields:
+                  - { label: City, name: name, widget: string }
+                  - { label: "Miles from Manteca (0 = home base)", name: miles, widget: string }

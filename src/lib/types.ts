@@ -31,6 +31,19 @@ export type Review = {
   name: string;
 };
 
+export type OpenHouseCity = {
+  name: string;
+  /** Approximate driving distance from Manteca, shown on the card. */
+  miles: string;
+};
+
+export type OpenHouses = {
+  enabled: boolean;
+  title: string;
+  intro: string;
+  cities: OpenHouseCity[];
+};
+
 export type Settings = {
   /** Version id of the saved snapshot this came from ("default" if never saved). */
   versionId: string;
@@ -56,6 +69,7 @@ export type Settings = {
   listings: Listing[];
   areas: Area[];
   reviews: Review[];
+  openHouses: OpenHouses;
   /** Admin-only fields: licensing, brokerage and attributed team stats. */
   compliance: {
     agentDre: string;
