@@ -1,4 +1,4 @@
-export const THEME_IDS = ["noir", "gallery", "estate", "statement", "valley"] as const;
+export const THEME_IDS = ["noir", "gallery", "estate", "statement", "valley", "story"] as const;
 export type ThemeId = (typeof THEME_IDS)[number];
 
 export function isThemeId(v: unknown): v is ThemeId {
@@ -44,6 +44,13 @@ export type OpenHouses = {
   cities: OpenHouseCity[];
 };
 
+/** Content for the "Story" design: entrance line, one-line-per-screen story, and the four "how" panels. */
+export type Story = {
+  tagline: string;
+  lines: { text: string }[];
+  steps: { title: string; text: string }[];
+};
+
 export type Settings = {
   /** Version id of the saved snapshot this came from ("default" if never saved). */
   versionId: string;
@@ -70,6 +77,7 @@ export type Settings = {
   areas: Area[];
   reviews: Review[];
   openHouses: OpenHouses;
+  story: Story;
   /** Admin-only fields: licensing, brokerage and attributed team stats. */
   compliance: {
     agentDre: string;

@@ -5,6 +5,7 @@ import Gallery from "./Gallery";
 import Estate from "./Estate";
 import Statement from "./Statement";
 import Valley from "./Valley";
+import Story from "./Story";
 
 export const THEME_COMPONENTS: Record<ThemeId, ComponentType<{ s: Settings }>> = {
   noir: Noir,
@@ -12,6 +13,7 @@ export const THEME_COMPONENTS: Record<ThemeId, ComponentType<{ s: Settings }>> =
   estate: Estate,
   statement: Statement,
   valley: Valley,
+  story: Story,
 };
 
 export function SiteRenderer({ s, theme }: { s: Settings; theme?: ThemeId }) {

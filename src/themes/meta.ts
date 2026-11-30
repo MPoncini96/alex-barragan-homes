@@ -82,6 +82,20 @@ export const THEMES: Record<ThemeId, ThemeMeta> = {
       { key: "line", label: "Lines", default: "#E2D9CA" },
     ],
   },
+  story: {
+    id: "story",
+    name: "Story",
+    tagline: "Cinematic and dark with gold. An entrance screen, a one-line-per-screen story, four 'how' panels.",
+    fontsHref: gf("family=Manrope:wght@300;400;500;600;700"),
+    colors: [
+      { key: "accent", label: "Gold", default: "#D6AE4E", options: ["#D6AE4E", "#E2C27A", "#C9CDD2"] },
+      { key: "silver", label: "Silver", default: "#C9CDD2" },
+      { key: "ground", label: "Background", default: "#0E0C0A", options: ["#0E0C0A", "#0F1218", "#140F14"] },
+      { key: "panel", label: "Panel", default: "#1A1611", options: ["#1A1611", "#161B23", "#1E161D"] },
+      { key: "ink", label: "Text", default: "#F3EEE6" },
+      { key: "muted", label: "Secondary text", default: "#A79E90" },
+    ],
+  },
 };
 
 const HEX = /^#[0-9a-f]{6}$/i;

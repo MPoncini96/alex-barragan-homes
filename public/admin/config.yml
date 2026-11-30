@@ -43,6 +43,7 @@ collections:
               - { label: "Estate — Classic fine-homes look. Navy and brass, centered serif logo.", value: estate }
               - { label: "Statement — Bold, oversized type with a bright accent. Young and confident.", value: statement }
               - { label: "Valley — Warm and friendly. Olive and clay, rounded shapes, relocation focus.", value: valley }
+              - { label: "Story — Cinematic and dark with gold. Entrance screen, one-line-per-screen story, four panels.", value: story }
           - label: Color overrides
             name: colors
             widget: object
@@ -107,6 +108,18 @@ collections:
                   - { label: "Text (default #2B2A26)", name: ink, widget: color, required: false, allowInput: true }
                   - { label: "Secondary text (default #5F5B52)", name: muted, widget: color, required: false, allowInput: true }
                   - { label: "Lines (default #E2D9CA)", name: line, widget: color, required: false, allowInput: true }
+              - label: "Story colors"
+                name: story
+                widget: object
+                collapsed: true
+                required: false
+                fields:
+                  - { label: "Gold (default #D6AE4E)", name: accent, widget: color, required: false, allowInput: true }
+                  - { label: "Silver (default #C9CDD2)", name: silver, widget: color, required: false, allowInput: true }
+                  - { label: "Background (default #0E0C0A)", name: ground, widget: color, required: false, allowInput: true }
+                  - { label: "Panel (default #1A1611)", name: panel, widget: color, required: false, allowInput: true }
+                  - { label: "Text (default #F3EEE6)", name: ink, widget: color, required: false, allowInput: true }
+                  - { label: "Secondary text (default #A79E90)", name: muted, widget: color, required: false, allowInput: true }
           - label: About Alex
             name: agent
             widget: object
@@ -178,3 +191,23 @@ collections:
                 fields:
                   - { label: City, name: name, widget: string }
                   - { label: "Miles from Manteca (0 = home base)", name: miles, widget: string }
+          - label: Story design text
+            name: story
+            widget: object
+            collapsed: true
+            hint: Only used by the Story design.
+            fields:
+              - { label: Entrance line, name: tagline, widget: string }
+              - label: Story lines (one per screen)
+                name: lines
+                widget: list
+                summary: "{{fields.text}}"
+                fields:
+                  - { label: Line, name: text, widget: string }
+              - label: How it works (4 panels)
+                name: steps
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: Title, name: title, widget: string }
+                  - { label: Text, name: text, widget: text }

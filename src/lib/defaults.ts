@@ -58,6 +58,44 @@ export const DEFAULT_SETTINGS: Settings = {
       { name: "Patterson", miles: "30" },
     ],
   },
+  story: {
+    "tagline": "Your next home starts in Manteca.",
+    "lines": [
+      {
+        "text": "Alex grew up in Manteca."
+      },
+      {
+        "text": "Soccer kid. Manteca High tennis standout. Varsity kicker."
+      },
+      {
+        "text": "Then rugby at Stanislaus State."
+      },
+      {
+        "text": "Today: husband, father of three, faith first."
+      },
+      {
+        "text": "Now that competitive drive goes into your deal."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Before",
+        "text": "We figure out what you really need, and where it makes sense to look."
+      },
+      {
+        "title": "During",
+        "text": "Tours, offers, and hard negotiating on price and terms."
+      },
+      {
+        "title": "Closing",
+        "text": "Inspections, appraisal, and paperwork handled, with updates by text."
+      },
+      {
+        "title": "After",
+        "text": "Still your guy for contractors, questions, and the next move."
+      }
+    ]
+  },
   compliance: {
     agentDre: "02451273",
     brokerageName: "Intero Real Estate Services",
@@ -90,6 +128,12 @@ export function normalizeSettings(raw: unknown): Settings {
     listings: Array.isArray(r.listings) ? r.listings : d.listings,
     areas: Array.isArray(r.areas) ? r.areas : d.areas,
     reviews: Array.isArray(r.reviews) ? r.reviews : d.reviews,
+    story: {
+      ...d.story,
+      ...(r.story ?? {}),
+      lines: Array.isArray(r.story?.lines) ? r.story.lines : d.story.lines,
+      steps: Array.isArray(r.story?.steps) ? r.story.steps : d.story.steps,
+    },
     openHouses: {
       ...d.openHouses,
       ...(r.openHouses ?? {}),

@@ -149,5 +149,43 @@
         "miles": "30"
       }
     ]
+  },
+  "story": {
+    "tagline": "Your next home starts in Manteca.",
+    "lines": [
+      {
+        "text": "Alex grew up in Manteca."
+      },
+      {
+        "text": "Soccer kid. Manteca High tennis standout. Varsity kicker."
+      },
+      {
+        "text": "Then rugby at Stanislaus State."
+      },
+      {
+        "text": "Today: husband, father of three, faith first."
+      },
+      {
+        "text": "Now that competitive drive goes into your deal."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Before",
+        "text": "We figure out what you really need, and where it makes sense to look."
+      },
+      {
+        "title": "During",
+        "text": "Tours, offers, and hard negotiating on price and terms."
+      },
+      {
+        "title": "Closing",
+        "text": "Inspections, appraisal, and paperwork handled, with updates by text."
+      },
+      {
+        "title": "After",
+        "text": "Still your guy for contractors, questions, and the next move."
+      }
+    ]
   }
 }
