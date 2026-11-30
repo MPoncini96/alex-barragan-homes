@@ -25,7 +25,7 @@ const css = `
 .t-story { --line: rgba(255,255,255,.12); }
 .t-story section { scroll-margin-top: 72px; }
 .t-story a { color: inherit; }
-.st-header { position: fixed; inset: 0 0 auto 0; z-index: 40; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); background: linear-gradient(rgba(14,12,10,.72), rgba(14,12,10,.35)); }
+.st-header { position: fixed; inset: var(--preview-bar, 0px) 0 auto 0; z-index: 40; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); background: linear-gradient(rgba(14,12,10,.72), rgba(14,12,10,.35)); }
 .st-nav a { text-decoration: none; opacity: .78; }
 .st-nav a:hover { opacity: 1; }
 @media (max-width: 760px) { .st-nav { display: none !important; } }

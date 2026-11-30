@@ -2,6 +2,18 @@
 
 import { useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { Honeypot } from "./site-parts";
+import site from "../../content/site.json";
+import compliance from "../../content/compliance.json";
+
+/**
+ * Where leads go. Set `leadEndpoint` in content/compliance.json to the Formspree form URL
+ * (https://formspree.io/f/xxxxxxx); Formspree emails each submission to Alex.
+ * NEXT_PUBLIC_LEAD_ENDPOINT still overrides it if set at build time.
+ */
+const ENDPOINT: string = process.env.NEXT_PUBLIC_LEAD_ENDPOINT || (compliance as { leadEndpoint?: string }).leadEndpoint || "";
+const AGENT_EMAIL: string = (site as { agent?: { email?: string } }).agent?.email?.replace(/^\[|\]$/g, "") || "";
+const AGENT_PHONE: string = (site as { agent?: { phone?: string } }).agent?.phone || "";
+const FAIL_TEXT = `Sorry, that didn't go through. Please call or text Alex${AGENT_PHONE && !AGENT_PHONE.startsWith("[") ? ` at ${AGENT_PHONE}` : ""}.`;
 
 type Status = "idle" | "sending" | "done" | "error";
 
@@ -32,41 +44,47 @@ export function LeadForm({
     const form = e.currentTarget;
     setStatus("sending");
     setError("");
-    const data = Object.fromEntries(new FormData(form).entries());
-    const payload = { ...data, kind, theme, page: window.location.href };
+    const { company, ...data } = Object.fromEntries(new FormData(form).entries());
+    // Honeypot filled in: almost certainly a bot. Pretend it worked and send nothing.
+    if (company) {
+      setStatus("done");
+      form.reset();
+      return;
+    }
+    const subject = kind === "valuation" ? "Home valuation request" : "New website lead";
+    const payload = { ...data, kind, theme, page: window.location.href, _subject: `${subject} — alexbarraganhomes.com`, ...(typeof data.email === "string" && data.email ? { _replyto: data.email } : {}) };
 
-    const endpoint = process.env.NEXT_PUBLIC_LEAD_ENDPOINT;
-    if (endpoint) {
+    if (ENDPOINT) {
       try {
-        const res = await fetch(endpoint, {
+        const res = await fetch(ENDPOINT, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify(payload),
         });
-        const json = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(json.error || "Something went wrong. Please call or text instead.");
+        if (!res.ok) throw new Error(FAIL_TEXT);
         setStatus("done");
         form.reset();
-      } catch (err) {
+      } catch {
         setStatus("error");
-        setError(err instanceof Error ? err.message : "Something went wrong.");
+        setError(FAIL_TEXT);
       }
       return;
     }
 
     // No backend on static hosting: fall back to the visitor's email client.
     try {
-      const to = "alex@alexbarraganhomes.com";
-      const subject = kind === "valuation" ? "Home valuation request" : "Website lead";
+      const to = AGENT_EMAIL;
+      if (!to) throw new Error(FAIL_TEXT);
       const body = Object.entries(payload)
         .map(([k, v]) => `${k}: ${String(v)}`)
         .join("\n");
       window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      setStatus("done");
-      form.reset();
-    } catch (err) {
+      // Not sent yet: the visitor still has to press send in their email app.
       setStatus("error");
-      setError(err instanceof Error ? err.message : "Something went wrong.");
+      setError(`Your email app should open with your message. Just press send. No email app? Call or text Alex${AGENT_PHONE && !AGENT_PHONE.startsWith("[") ? ` at ${AGENT_PHONE}` : ""}.`);
+    } catch {
+      setStatus("error");
+      setError(FAIL_TEXT);
     }
   }
 

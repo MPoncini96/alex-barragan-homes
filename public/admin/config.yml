@@ -37,13 +37,15 @@ collections:
           - label: Design
             name: theme
             widget: select
+            dropdown_threshold: 10
+            hint: "See all six side by side at [alexbarraganhomes.com/designs](/designs/). Pick one, then **Save**; the live site switches in about 2 minutes."
             options:
-              - { label: "Noir — Dark, cinematic, gold accents. Full-bleed hero photo.", value: noir }
-              - { label: "Gallery — Bright, minimal, search-first. Lets the photos do the talking.", value: gallery }
-              - { label: "Estate — Classic fine-homes look. Navy and brass, centered serif logo.", value: estate }
-              - { label: "Statement — Bold, oversized type with a bright accent. Young and confident.", value: statement }
-              - { label: "Valley — Warm and friendly. Olive and clay, rounded shapes, relocation focus.", value: valley }
-              - { label: "Story — Cinematic and dark with gold. Entrance screen, one-line-per-screen story, four panels.", value: story }
+              - { label: "Noir · dark and gold, full-photo hero", value: noir }
+              - { label: "Gallery · bright and minimal", value: gallery }
+              - { label: "Estate · classic navy and brass", value: estate }
+              - { label: "Statement · bold type, bright accent", value: statement }
+              - { label: "Valley · warm olive and clay", value: valley }
+              - { label: "Story · cinematic, scroll-through story", value: story }
           - label: Color overrides
             name: colors
             widget: object
