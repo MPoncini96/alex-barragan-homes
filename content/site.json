@@ -1,5 +1,5 @@
 {
-  "theme": "noir",
+  "theme": "story",
   "colors": null,
   "agent": {
     "name": "Alex Barragan",
@@ -65,7 +65,13 @@
       "url": "https://teambarragan.com"
     }
   ],
-  "areas": [],
+  "areas": [
+    {
+      "name": "Manteca",
+      "blurb": "--",
+      "photo": ""
+    }
+  ],
   "reviews": [
     {
       "id": "r1",
