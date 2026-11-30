@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import type { Settings } from "@/lib/types";
 import { LeadForm } from "@/components/LeadForm";
 import { OpenHouses } from "@/components/OpenHouses";
-import { Ph, ThemeFonts, fit, mailHref, telHref } from "@/components/site-parts";
+import { Logo, Ph, ThemeFonts, fit, mailHref, telHref } from "@/components/site-parts";
 import { isPlaceholder } from "@/lib/defaults";
 import { THEMES, colorVars } from "./meta";
 
@@ -18,14 +18,13 @@ export default function Statement({ s }: { s: Settings }) {
   const [first, ...lastParts] = a.name.split(" ");
   const review = s.reviews[0];
   const broker = c.brokerageName.replace(/ Services$/, "");
-  const initials = a.name.split(" ").map((w) => w[0]).join("").toUpperCase();
 
   return (
     <div className="t-statement" style={{ ...colorVars(s, "statement"), background: "var(--ground)", color: "var(--ink)", fontFamily: font }}>
       <ThemeFonts href={THEMES.statement.fontsHref} />
 
       <header style={{ ...wrap, padding: "24px 32px", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 20 }}>
-        <a href="#top" style={{ textDecoration: "none", fontWeight: 900, fontSize: 20, letterSpacing: "-.01em" }}>{initials}<Dot /></a>
+        <a href="#top" aria-label={a.name} style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none", fontWeight: 900, fontSize: 20, letterSpacing: "-.01em" }}><Logo height={40} /><span>{a.name}<Dot /></span></a>
         <nav style={{ display: "flex", flexWrap: "wrap", gap: 28, fontSize: 15, fontWeight: 600 }}>
           <a href={c.teamUrl} style={{ textDecoration: "none" }}>Homes</a>
           <a href="#work" style={{ textDecoration: "none" }}>Buy</a>

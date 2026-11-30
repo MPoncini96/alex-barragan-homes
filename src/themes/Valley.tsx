@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import type { Settings } from "@/lib/types";
 import { LeadForm } from "@/components/LeadForm";
 import { OpenHouses } from "@/components/OpenHouses";
-import { Ph, ThemeFonts, fit, mailHref, telHref } from "@/components/site-parts";
+import { Logo, Ph, ThemeFonts, fit, mailHref, telHref } from "@/components/site-parts";
 import { isPlaceholder } from "@/lib/defaults";
 import { THEMES, colorVars } from "./meta";
 
@@ -24,7 +24,7 @@ export default function Valley({ s }: { s: Settings }) {
       <ThemeFonts href={THEMES.valley.fontsHref} />
 
       <header style={{ ...wrap, padding: "24px 32px", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 20 }}>
-        <a href="#top" style={{ textDecoration: "none", color: "var(--ink)", fontFamily: serif, fontSize: 26, fontWeight: 400 }}>{a.name} <i style={{ color: "var(--accent)" }}>Homes</i></a>
+        <a href="#top" style={{ display: "flex", alignItems: "center", gap: 12, textDecoration: "none", color: "var(--ink)", fontFamily: serif, fontSize: 26, fontWeight: 400 }}><Logo height={40} /><span>{a.name} <i style={{ color: "var(--accent)" }}>Homes</i></span></a>
         <nav style={{ display: "flex", flexWrap: "wrap", gap: 28, fontSize: 15, fontWeight: 500 }}>
           <a href={c.teamUrl} style={{ textDecoration: "none" }}>Search homes</a>
           <a href="#move" style={{ textDecoration: "none" }}>Moving to Tracy</a>

@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import type { Settings } from "@/lib/types";
 import { LeadForm } from "@/components/LeadForm";
 import { OpenHouses } from "@/components/OpenHouses";
-import { Ph, ThemeFonts, fit, mailHref, telHref } from "@/components/site-parts";
+import { Logo, Ph, ThemeFonts, fit, mailHref, telHref } from "@/components/site-parts";
 import { isPlaceholder } from "@/lib/defaults";
 import { THEMES, colorVars } from "./meta";
 
@@ -25,8 +25,9 @@ export default function Gallery({ s }: { s: Settings }) {
 
       <header style={{ borderBottom: "1px solid var(--line)" }}>
         <div style={{ ...wrap, padding: "22px 32px", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 20 }}>
-          <a href="#top" style={{ textDecoration: "none", color: "var(--ink)", fontSize: 22, fontWeight: 700, letterSpacing: "-.02em" }}>
-            {a.name}<span style={{ fontWeight: 400, color: "var(--muted)" }}> Homes</span>
+          <a href="#top" style={{ display: "flex", alignItems: "center", gap: 12, textDecoration: "none", color: "var(--ink)", fontSize: 22, fontWeight: 700, letterSpacing: "-.02em" }}>
+            <Logo height={36} />
+            <span>{a.name}<span style={{ fontWeight: 400, color: "var(--muted)" }}> Homes</span></span>
           </a>
           <nav style={{ display: "flex", flexWrap: "wrap", gap: 28, fontSize: 15, fontWeight: 500 }}>
             <a href={c.teamUrl} style={{ textDecoration: "none" }}>Search</a>

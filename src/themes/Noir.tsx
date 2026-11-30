@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import type { Settings } from "@/lib/types";
 import { LeadForm } from "@/components/LeadForm";
 import { OpenHouses } from "@/components/OpenHouses";
-import { Ph, ThemeFonts, fit, mailHref, telHref } from "@/components/site-parts";
+import { Logo, Ph, ThemeFonts, fit, mailHref, telHref } from "@/components/site-parts";
 import { isPlaceholder } from "@/lib/defaults";
 import { THEMES, colorVars } from "./meta";
 
@@ -27,7 +27,7 @@ export default function Noir({ s }: { s: Settings }) {
       <ThemeFonts href={THEMES.noir.fontsHref} />
 
       <header style={{ ...wrap, padding: "28px 32px", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 20 }}>
-        <a href="#top" style={{ textDecoration: "none", color: "var(--ink)", fontFamily: serif, fontSize: 26, letterSpacing: ".28em", fontWeight: 500 }}>{a.name.toUpperCase()}</a>
+        <a href="#top" style={{ display: "flex", alignItems: "center", gap: 16, textDecoration: "none", color: "var(--ink)", fontFamily: serif, fontSize: 26, letterSpacing: ".28em", fontWeight: 500 }}><Logo height={44} />{a.name.toUpperCase()}</a>
         <nav style={{ display: "flex", flexWrap: "wrap", gap: 32, fontSize: 13, letterSpacing: ".18em", textTransform: "uppercase" }}>
           {[["#listings", "Listings"], ["#buy", "Buy"], ["#sell", "Sell"], ["#areas", "Neighborhoods"], ["#about", "About"]].map(([h, t]) => (
             <a key={h} href={h} style={{ color: "var(--ink)", textDecoration: "none" }}>{t}</a>

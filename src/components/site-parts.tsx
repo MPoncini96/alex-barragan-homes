@@ -64,3 +64,11 @@ export function Honeypot() {
     />
   );
 }
+
+/** AB monogram (public/brand/ab-logo.png, transparent PNG, ~2:1). Decorative next to the name text. */
+export function Logo({ height = 40, style }: { height?: number; style?: CSSProperties }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src="/brand/ab-logo.png" alt="" aria-hidden="true" width={Math.round(height * 1.99)} height={height} style={{ display: "block", height, width: "auto", flex: "none", ...style }} />
+  );
+}

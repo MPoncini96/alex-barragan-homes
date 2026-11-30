@@ -85,6 +85,8 @@ export type Settings = {
     statFootnote: string;
     listingDisclaimer: string;
     reviewLabel: string;
+    /** Shown under the open-house listings. */
+    openHouseDisclaimer: string;
   };
 };
 

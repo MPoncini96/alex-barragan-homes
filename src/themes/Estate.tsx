@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import type { Settings } from "@/lib/types";
 import { LeadForm } from "@/components/LeadForm";
 import { OpenHouses } from "@/components/OpenHouses";
-import { Ph, ThemeFonts, fit, mailHref, telHref } from "@/components/site-parts";
+import { Logo, Ph, ThemeFonts, fit, mailHref, telHref } from "@/components/site-parts";
 import { isPlaceholder } from "@/lib/defaults";
 import { THEMES, colorVars } from "./meta";
 
@@ -36,6 +36,7 @@ export default function Estate({ s }: { s: Settings }) {
 
       <header style={{ ...wrap, padding: "40px 32px 28px", textAlign: "center", borderBottom: "1px solid var(--line)" }}>
         <a href="#top" style={{ textDecoration: "none", color: "var(--accent)" }}>
+          <Logo height={64} style={{ margin: "0 auto 14px" }} />
           <span style={{ display: "block", fontFamily: serif, fontSize: 44, letterSpacing: ".06em" }}>{a.name}</span>
           <span style={{ display: "block", marginTop: 6, fontSize: 12, letterSpacing: ".42em", textTransform: "uppercase", color: "var(--brass)" }}>Fine Homes · Tracy, California</span>
         </a>

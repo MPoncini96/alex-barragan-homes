@@ -43,10 +43,14 @@ To remove access: delete him as a collaborator (and revoke the OAuth app under h
 
 ## Open houses near Manteca
 
-`src/components/OpenHouses.tsx` shows one card per city, linking to Intero's own open-house search
-(`intero.com/realestate/search/city/<City>/CA/open-houses`). Alex can add/remove cities, change the
-heading/intro, or hide the section in /admin/ → *Open houses near Manteca*.
-
-We link out instead of copying listings onto the site: displaying MLS listings on Alex's own site
-requires an IDX feed with the MLS's attribution/refresh rules. If Intero or the MLS gives Alex an IDX
-widget, swap it into this component (it's a script/iframe embed, which works on GitHub Pages).
+- `scripts/fetch-open-houses.mjs` (+ `open-houses-parse.mjs`) reads Intero's open-house page for each city in
+  `content/site.json → openHouses.cities` and writes `content/open-houses.json`. It runs inside the Pages
+  workflow before every build, and the workflow is scheduled every 6 hours, so the list stays fresh.
+- `src/components/OpenHouses.tsx` shows up to 12 upcoming open houses (photo, price, beds/baths, time,
+  "Details" → Intero, "Go with Alex" → text message), then city links.
+- If Intero blocks the fetch or changes its page layout, the step logs a warning, the deploy still succeeds,
+  and the section falls back to just the city links. Check Actions → "Fetch open houses from Intero".
+- Photos are hotlinked from Intero's image CDN, not copied into the repo.
+- The disclaimer text under the listings is `openHouseDisclaimer` in `content/compliance.json` (admin-only).
+  Confirm the wording with Intero/the MLS.
+- Alex can change cities, heading, intro, or hide the section in /admin/.

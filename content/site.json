@@ -123,7 +123,7 @@
   "openHouses": {
     "enabled": true,
     "title": "Open houses near Manteca",
-    "intro": "This weekend's Intero open houses within about 30 miles — from Lodi and Stockton to Tracy, Modesto and Patterson. Pick a city to see the current list, then text me and I'll meet you there.",
+    "intro": "Upcoming open houses within about 30 miles of Manteca — from Lodi and Stockton to Tracy, Modesto and Patterson. See one you like? Text me and I'll meet you there.",
     "cities": [
       {
         "name": "Manteca",

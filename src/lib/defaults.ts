@@ -39,7 +39,7 @@ export const DEFAULT_SETTINGS: Settings = {
   openHouses: {
     enabled: true,
     title: "Open houses near Manteca",
-    intro: "This weekend's Intero open houses within about 30 miles — from Lodi and Stockton to Tracy, Modesto and Patterson. Pick a city to see the current list, then text me and I'll meet you there.",
+    intro: "Upcoming open houses within about 30 miles of Manteca — from Lodi and Stockton to Tracy, Modesto and Patterson. See one you like? Text me and I'll meet you there.",
     cities: [
       { name: "Manteca", miles: "0" },
       { name: "Lathrop", miles: "6" },
@@ -72,6 +72,7 @@ export const DEFAULT_SETTINGS: Settings = {
     statFootnote: "Closed sales by Juan Barragan, Team Barragan lead, over the last 5 years. Not Alex's individual production.",
     listingDisclaimer: "Listings offered by Team Barragan, Intero Real Estate Services. Shown with the listing agent's permission.",
     reviewLabel: "Team Barragan client",
+    openHouseDisclaimer: "Open house information from Intero Real Estate Services (intero.com) and the MLS. Listings may be offered by other brokerages. Information is deemed reliable but not guaranteed; confirm times before visiting.",
   },
 };
 
