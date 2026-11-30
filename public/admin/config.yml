@@ -8,8 +8,7 @@ backend:
   name: github
   repo: MPoncini96/alex-barragan-homes
   branch: main
-  # Uncomment after deploying sveltia-cms-auth (see ADMIN.md). Until then use "Sign In with Token".
-  # base_url: https://sveltia-cms-auth.YOUR-SUBDOMAIN.workers.dev
+  base_url: https://sveltia-cms-auth.mjpon8896.workers.dev
   commit_messages:
     update: "Site content: update {{collection}} ({{author-login}})"
     uploadMedia: "Upload photo {{path}} ({{author-login}})"
@@ -20,7 +19,10 @@ public_folder: /uploads
 
 site_url: https://alexbarraganhomes.com
 display_url: https://alexbarraganhomes.com
-logo_url: /favicon.ico
+app_title: Alex Barragan Homes
+logo:
+  src: /admin/logo.svg
+  show_in_header: true
 
 collections:
   - name: site
