@@ -33,7 +33,7 @@ export default function Gallery({ s }: { s: Settings }) {
             <a href={c.teamUrl} style={{ textDecoration: "none" }}>Search</a>
             <a href="#buy" style={{ textDecoration: "none" }}>Buy</a>
             <a href="#sell" style={{ textDecoration: "none" }}>Sell</a>
-            <a href="#areas" style={{ textDecoration: "none" }}>Neighborhoods</a>
+            <a href="#open-houses" style={{ textDecoration: "none" }}>Open Houses</a>
             <a href="#about" style={{ textDecoration: "none" }}>About</a>
           </nav>
           <a href="#contact" style={{ ...pill, padding: "12px 22px" }}>Contact Alex</a>
@@ -124,16 +124,18 @@ export default function Gallery({ s }: { s: Settings }) {
 
       <OpenHouses s={s} h2={h2} radius={16} wrapWidth={1360} />
 
-      <section id="areas" style={{ ...wrap, paddingBottom: 112 }}>
-        <h2 style={{ ...h2, marginBottom: 32 }}>Explore the area</h2>
-        <div style={{ display: "grid", gridTemplateColumns: fit(300), columnGap: 24, borderTop: "1px solid var(--line)" }}>
-          {s.areas.slice(0, 6).map((ar) => (
-            <a key={ar.id} href="#contact" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "28px 4px", borderBottom: "1px solid var(--line)", textDecoration: "none", fontSize: 24, fontWeight: 500 }}>
-              {ar.name} <span aria-hidden="true">→</span>
-            </a>
-          ))}
-        </div>
-      </section>
+      {s.areas.length > 0 && (
+        <section id="areas" style={{ ...wrap, paddingBottom: 112 }}>
+          <h2 style={{ ...h2, marginBottom: 32 }}>Explore the area</h2>
+          <div style={{ display: "grid", gridTemplateColumns: fit(300), columnGap: 24, borderTop: "1px solid var(--line)" }}>
+            {s.areas.slice(0, 6).map((ar) => (
+              <a key={ar.id} href="#contact" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "28px 4px", borderBottom: "1px solid var(--line)", textDecoration: "none", fontSize: 24, fontWeight: 500 }}>
+                {ar.name} <span aria-hidden="true">→</span>
+              </a>
+            ))}
+          </div>
+        </section>
+        )}
 
       <section id="about" style={{ ...wrap, paddingBottom: 112, display: "flex", flexWrap: "wrap", gap: 64, alignItems: "center" }}>
         <Ph src={p.headshot} label="Headshot · square" alt={`${a.name} headshot`} style={{ flex: "1 1 320px", maxWidth: 440, aspectRatio: "1 / 1", borderRadius: "50%" }} />

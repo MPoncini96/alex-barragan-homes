@@ -29,7 +29,7 @@ export default function Statement({ s }: { s: Settings }) {
           <a href={c.teamUrl} style={{ textDecoration: "none" }}>Homes</a>
           <a href="#work" style={{ textDecoration: "none" }}>Buy</a>
           <a href="#work" style={{ textDecoration: "none" }}>Sell</a>
-          <a href="#areas" style={{ textDecoration: "none" }}>Areas</a>
+          <a href="#open-houses" style={{ textDecoration: "none" }}>Open Houses</a>
           <a href="#about" style={{ textDecoration: "none" }}>Alex</a>
         </nav>
         <a href="#contact" style={{ background: "var(--ink)", color: "var(--ground)", padding: "13px 22px", fontSize: 15, fontWeight: 600, textDecoration: "none" }}>Book a call</a>
@@ -113,17 +113,19 @@ export default function Statement({ s }: { s: Settings }) {
 
       <OpenHouses s={s} h2={{ fontSize: 56, fontWeight: 900, letterSpacing: "-.03em" }} wrapWidth={1400} />
 
-      <section id="areas" style={{ ...wrap, paddingBottom: 112 }}>
-        <div style={{ display: "grid", gridTemplateColumns: fit(300), gap: 24 }}>
-          {s.areas.slice(0, 3).map((ar) => (
-            <a key={ar.id} href="#contact" style={{ textDecoration: "none" }}>
-              <Ph src={ar.photo} label="Area photo" alt={ar.name} style={{ position: "relative", minHeight: 360, alignItems: "flex-end", justifyContent: "flex-start" }}>
-                <b style={{ position: "relative", margin: 20, background: "var(--ground)", padding: "10px 16px", fontSize: 28, fontWeight: 900, letterSpacing: "-.03em", textTransform: "uppercase" }}>{ar.name}</b>
-              </Ph>
-            </a>
-          ))}
-        </div>
-      </section>
+      {s.areas.length > 0 && (
+        <section id="areas" style={{ ...wrap, paddingBottom: 112 }}>
+          <div style={{ display: "grid", gridTemplateColumns: fit(300), gap: 24 }}>
+            {s.areas.slice(0, 3).map((ar) => (
+              <a key={ar.id} href="#contact" style={{ textDecoration: "none" }}>
+                <Ph src={ar.photo} label="Area photo" alt={ar.name} style={{ position: "relative", minHeight: 360, alignItems: "flex-end", justifyContent: "flex-start" }}>
+                  <b style={{ position: "relative", margin: 20, background: "var(--ground)", padding: "10px 16px", fontSize: 28, fontWeight: 900, letterSpacing: "-.03em", textTransform: "uppercase" }}>{ar.name}</b>
+                </Ph>
+              </a>
+            ))}
+          </div>
+        </section>
+        )}
 
       <section id="value" style={{ background: "var(--accent)", color: "#0E0E0E" }}>
         <div style={{ ...wrap, padding: "96px 32px" }}>

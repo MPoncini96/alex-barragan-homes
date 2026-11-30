@@ -29,7 +29,7 @@ export default function Noir({ s }: { s: Settings }) {
       <header style={{ ...wrap, padding: "28px 32px", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 20 }}>
         <a href="#top" style={{ display: "flex", alignItems: "center", gap: 16, textDecoration: "none", color: "var(--ink)", fontFamily: serif, fontSize: 26, letterSpacing: ".28em", fontWeight: 500 }}><Logo height={44} />{a.name.toUpperCase()}</a>
         <nav style={{ display: "flex", flexWrap: "wrap", gap: 32, fontSize: 13, letterSpacing: ".18em", textTransform: "uppercase" }}>
-          {[["#listings", "Listings"], ["#buy", "Buy"], ["#sell", "Sell"], ["#areas", "Neighborhoods"], ["#about", "About"]].map(([h, t]) => (
+          {[["#listings", "Listings"], ["#buy", "Buy"], ["#sell", "Sell"], ["#open-houses", "Open Houses"], ["#about", "About"]].map(([h, t]) => (
             <a key={h} href={h} style={{ color: "var(--ink)", textDecoration: "none" }}>{t}</a>
           ))}
         </nav>
@@ -120,18 +120,20 @@ export default function Noir({ s }: { s: Settings }) {
 
       <OpenHouses s={s} h2={h2} wrapWidth={1280} />
 
-      <section id="areas" style={{ ...wrap, paddingBottom: 120 }}>
-        <h2 style={{ ...h2, marginBottom: 48 }}>Neighborhoods</h2>
-        <div style={{ display: "grid", gridTemplateColumns: fit(260), gap: 20 }}>
-          {areas.map((ar) => (
-            <a key={ar.id} href="#contact" style={{ textDecoration: "none" }}>
-              <Ph src={ar.photo} label="Area photo" alt={ar.name} style={{ position: "relative", aspectRatio: "3 / 4", alignItems: "flex-end", justifyContent: "flex-start" }}>
-                <b style={{ position: "relative", padding: 24, font: `400 30px ${serif}`, color: "#fff", textShadow: "0 2px 12px rgba(0,0,0,.5)" }}>{ar.name}</b>
-              </Ph>
-            </a>
-          ))}
-        </div>
-      </section>
+      {s.areas.length > 0 && (
+        <section id="areas" style={{ ...wrap, paddingBottom: 120 }}>
+          <h2 style={{ ...h2, marginBottom: 48 }}>Neighborhoods</h2>
+          <div style={{ display: "grid", gridTemplateColumns: fit(260), gap: 20 }}>
+            {areas.map((ar) => (
+              <a key={ar.id} href="#contact" style={{ textDecoration: "none" }}>
+                <Ph src={ar.photo} label="Area photo" alt={ar.name} style={{ position: "relative", aspectRatio: "3 / 4", alignItems: "flex-end", justifyContent: "flex-start" }}>
+                  <b style={{ position: "relative", padding: 24, font: `400 30px ${serif}`, color: "#fff", textShadow: "0 2px 12px rgba(0,0,0,.5)" }}>{ar.name}</b>
+                </Ph>
+              </a>
+            ))}
+          </div>
+        </section>
+        )}
 
       {review && (
         <section style={{ background: "var(--panel)" }}>

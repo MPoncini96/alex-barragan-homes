@@ -29,7 +29,7 @@ export default function Valley({ s }: { s: Settings }) {
           <a href={c.teamUrl} style={{ textDecoration: "none" }}>Search homes</a>
           <a href="#move" style={{ textDecoration: "none" }}>Moving to Tracy</a>
           <a href="#value" style={{ textDecoration: "none" }}>Sell</a>
-          <a href="#areas" style={{ textDecoration: "none" }}>Neighborhoods</a>
+          <a href="#open-houses" style={{ textDecoration: "none" }}>Open Houses</a>
           <a href="#reviews" style={{ textDecoration: "none" }}>Reviews</a>
         </nav>
         <a href="#contact" style={{ ...pill, padding: "12px 22px" }}>Say hello</a>
@@ -107,14 +107,16 @@ export default function Valley({ s }: { s: Settings }) {
 
       <OpenHouses s={s} h2={h2} radius={20} wrapWidth={1320} />
 
-      <section id="areas" style={{ ...wrap, paddingBottom: 96 }}>
-        <h2 style={{ ...h2, fontSize: 44, marginBottom: 28 }}>Neighborhood guides</h2>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-          {s.areas.map((ar) => (
-            <a key={ar.id} href="#contact" style={{ background: "var(--panel)", padding: "16px 26px", borderRadius: 999, fontSize: 17, fontWeight: 500, textDecoration: "none" }}>{ar.name}</a>
-          ))}
-        </div>
-      </section>
+      {s.areas.length > 0 && (
+        <section id="areas" style={{ ...wrap, paddingBottom: 96 }}>
+          <h2 style={{ ...h2, fontSize: 44, marginBottom: 28 }}>Neighborhood guides</h2>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+            {s.areas.map((ar) => (
+              <a key={ar.id} href="#contact" style={{ background: "var(--panel)", padding: "16px 26px", borderRadius: 999, fontSize: 17, fontWeight: 500, textDecoration: "none" }}>{ar.name}</a>
+            ))}
+          </div>
+        </section>
+        )}
 
       <section id="value" style={{ background: "var(--accent)", color: "#fff" }}>
         <div style={{ ...wrap, padding: "96px 32px", display: "flex", flexWrap: "wrap", gap: 56, alignItems: "center" }}>

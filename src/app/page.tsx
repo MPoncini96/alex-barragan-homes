@@ -13,7 +13,7 @@ export default async function Home() {
     ...(isPlaceholder(s.agent.email) ? {} : { email: s.agent.email }),
     ...(s.photos.headshot ? { image: s.photos.headshot } : {}),
     knowsLanguage: ["en", "es"],
-    areaServed: s.areas.map((a) => `${a.name}, CA`),
+    areaServed: (s.areas.length ? s.areas.map((a) => a.name) : s.openHouses.cities.map((c) => c.name)).map((n) => `${n}, CA`),
     memberOf: { "@type": "Organization", name: s.compliance.teamName, url: s.compliance.teamUrl },
     parentOrganization: { "@type": "RealEstateAgent", name: s.compliance.brokerageName },
     address: {

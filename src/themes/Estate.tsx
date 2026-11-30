@@ -41,7 +41,7 @@ export default function Estate({ s }: { s: Settings }) {
           <span style={{ display: "block", marginTop: 6, fontSize: 12, letterSpacing: ".42em", textTransform: "uppercase", color: "var(--brass)" }}>Fine Homes · Tracy, California</span>
         </a>
         <nav style={{ marginTop: 28, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "16px 40px", fontSize: 13, fontWeight: 500, letterSpacing: ".2em", textTransform: "uppercase" }}>
-          {[["#listings", "Properties"], ["#services", "Buy"], ["#services", "Sell"], ["#areas", "Communities"], ["#about", "About"], ["#contact", "Contact"]].map(([h, t]) => (
+          {[["#listings", "Properties"], ["#services", "Buy"], ["#services", "Sell"], ["#open-houses", "Open Houses"], ["#about", "About"], ["#contact", "Contact"]].map(([h, t]) => (
             <a key={t} href={h} style={{ textDecoration: "none" }}>{t}</a>
           ))}
         </nav>
@@ -114,20 +114,22 @@ export default function Estate({ s }: { s: Settings }) {
 
       <OpenHouses s={s} h2={h2} wrapWidth={1240} padTop={112} />
 
-      <section id="areas" style={{ ...wrap, padding: "112px 32px" }}>
-        <div style={{ textAlign: "center", marginBottom: 56 }}><p style={eyebrow}>Communities</p><h2 style={h2}>Where Alex works</h2></div>
-        <div style={{ display: "grid", gridTemplateColumns: fit(480), gap: 40 }}>
-          {s.areas.slice(0, 4).map((ar) => (
-            <a key={ar.id} href="#contact" style={{ display: "flex", flexWrap: "wrap", gap: 24, textDecoration: "none", alignItems: "center" }}>
-              <Ph src={ar.photo} label="Area" alt={ar.name} style={{ flex: "0 0 200px", height: 200 }} />
-              <div style={{ flex: "1 1 200px" }}>
-                <h3 style={{ margin: "0 0 8px", fontFamily: serif, fontWeight: 400, fontSize: 28 }}>{ar.name}</h3>
-                <p style={{ margin: 0, color: "var(--muted)", lineHeight: 1.6 }}>{ar.blurb}</p>
-              </div>
-            </a>
-          ))}
-        </div>
-      </section>
+      {s.areas.length > 0 && (
+        <section id="areas" style={{ ...wrap, padding: "112px 32px" }}>
+          <div style={{ textAlign: "center", marginBottom: 56 }}><p style={eyebrow}>Communities</p><h2 style={h2}>Where Alex works</h2></div>
+          <div style={{ display: "grid", gridTemplateColumns: fit(480), gap: 40 }}>
+            {s.areas.slice(0, 4).map((ar) => (
+              <a key={ar.id} href="#contact" style={{ display: "flex", flexWrap: "wrap", gap: 24, textDecoration: "none", alignItems: "center" }}>
+                <Ph src={ar.photo} label="Area" alt={ar.name} style={{ flex: "0 0 200px", height: 200 }} />
+                <div style={{ flex: "1 1 200px" }}>
+                  <h3 style={{ margin: "0 0 8px", fontFamily: serif, fontWeight: 400, fontSize: 28 }}>{ar.name}</h3>
+                  <p style={{ margin: 0, color: "var(--muted)", lineHeight: 1.6 }}>{ar.blurb}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+        )}
 
       <section id="about" style={{ background: "var(--panel)" }}>
         <div style={{ ...wrap, padding: "112px 32px", display: "flex", flexWrap: "wrap", gap: 72, alignItems: "center" }}>

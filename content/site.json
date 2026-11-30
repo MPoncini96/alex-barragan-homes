@@ -65,44 +65,7 @@
       "url": "https://teambarragan.com"
     }
   ],
-  "areas": [
-    {
-      "id": "a1",
-      "name": "Tracy Hills",
-      "blurb": "[One-line description of the community.]",
-      "photo": null
-    },
-    {
-      "id": "a2",
-      "name": "Ellis",
-      "blurb": "[One-line description of the community.]",
-      "photo": null
-    },
-    {
-      "id": "a3",
-      "name": "Downtown Tracy",
-      "blurb": "[One-line description of the community.]",
-      "photo": null
-    },
-    {
-      "id": "a4",
-      "name": "Mountain House",
-      "blurb": "[One-line description of the community.]",
-      "photo": null
-    },
-    {
-      "id": "a5",
-      "name": "Lathrop",
-      "blurb": "[One-line description of the community.]",
-      "photo": null
-    },
-    {
-      "id": "a6",
-      "name": "Manteca",
-      "blurb": "[One-line description of the community.]",
-      "photo": null
-    }
-  ],
+  "areas": [],
   "reviews": [
     {
       "id": "r1",
