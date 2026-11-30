@@ -38,10 +38,11 @@ export default function Valley({ s }: { s: Settings }) {
       <section id="top" style={{ ...wrap, paddingTop: 8 }}>
         <div style={{ position: "relative", borderRadius: 28, overflow: "hidden", minHeight: 680, display: "flex", alignItems: "center", justifyContent: "center" }}>
           <Ph src={p.hero} label="Hero photo · golden-hour backyard · 2400×1400" alt="Backyard at golden hour" style={{ position: "absolute", inset: 0 }} />
-          <div style={{ position: "absolute", inset: 0, background: "rgba(30,28,22,.38)" }} />
+          {/* Scrim: darker behind the centered copy so it stays readable on bright daytime photos. */}
+          <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 70% 60% at 50% 50%, rgba(22,20,16,.62) 0%, rgba(22,20,16,.45) 60%, rgba(22,20,16,.3) 100%)" }} />
           <div style={{ position: "relative", textAlign: "center", padding: "48px 24px", maxWidth: 860 }}>
-            <h1 style={{ margin: "0 0 20px", fontFamily: serif, fontWeight: 300, fontSize: "clamp(46px, 6.5vw, 88px)", lineHeight: 1.02, color: "#fff" }}>More space. More sky.<br /><i>More home.</i></h1>
-            <p style={{ margin: "0 0 36px", fontSize: 19, lineHeight: 1.6, color: "rgba(255,255,255,.9)" }}>Helping families find their place in Tracy and the Valley — and helping homeowners sell for what they&apos;re worth.</p>
+            <h1 style={{ margin: "0 0 20px", fontFamily: serif, fontWeight: 300, fontSize: "clamp(46px, 6.5vw, 88px)", lineHeight: 1.02, color: "#fff", textShadow: "0 2px 24px rgba(0,0,0,.45)" }}>More space. More sky.<br /><i>More home.</i></h1>
+            <p style={{ margin: "0 0 36px", fontSize: 19, lineHeight: 1.6, color: "#fff", textShadow: "0 1px 12px rgba(0,0,0,.6)" }}>Helping families find their place in Tracy and the Valley — and helping homeowners sell for what they&apos;re worth.</p>
             <div style={{ display: "inline-flex", flexWrap: "wrap", justifyContent: "center", gap: 6, background: "#fff", padding: 8, borderRadius: 999 }}>
               <a href={c.teamUrl} style={{ ...pill, padding: "14px 26px" }}>I&apos;m buying</a>
               <a href="#value" style={{ color: "var(--ink)", padding: "14px 26px", borderRadius: 999, fontSize: 15, fontWeight: 600, textDecoration: "none" }}>I&apos;m selling</a>

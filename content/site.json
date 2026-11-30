@@ -10,7 +10,7 @@
     "interoProfileUrl": "https://www.intero.com"
   },
   "photos": {
-    "hero": null,
+    "hero": "/uploads/hero-home.jpg",
     "headshot": "/uploads/alex-headshot.jpg",
     "lifestyle": null,
     "sold": null

@@ -38,11 +38,12 @@ export default function Noir({ s }: { s: Settings }) {
 
       <section id="top" style={{ position: "relative", minHeight: 760, display: "flex", alignItems: "flex-end" }}>
         <Ph src={p.hero} label="Hero photo · twilight exterior · 2400×1350" alt="Featured home exterior" style={{ position: "absolute", inset: 0 }} />
-        <div style={{ position: "absolute", inset: 0, background: "rgba(10,10,10,.45)" }} />
+        {/* Scrim: darkest behind the text (left/bottom) so the copy stays readable on bright daytime photos. */}
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(8,8,8,.78) 0%, rgba(8,8,8,.55) 45%, rgba(8,8,8,.12) 85%), linear-gradient(0deg, rgba(8,8,8,.55) 0%, rgba(8,8,8,0) 55%), rgba(8,8,8,.18)" }} />
         <div style={{ ...wrap, position: "relative", width: "100%", paddingBottom: 96 }}>
-          <p style={{ ...eyebrow, marginBottom: 20 }}>Tracy · Mountain House · The Central Valley</p>
-          <h1 style={{ margin: 0, fontFamily: serif, fontWeight: 400, fontSize: "clamp(48px, 7vw, 96px)", lineHeight: 1.02, maxWidth: 900, color: "#fff" }}>Homes worth coming home to.</h1>
-          <p style={{ margin: "28px 0 40px", maxWidth: 560, fontSize: 18, lineHeight: 1.7, color: "rgba(255,255,255,.85)" }}>
+          <p style={{ ...eyebrow, marginBottom: 20, textShadow: "0 1px 10px rgba(0,0,0,.7)" }}>Tracy · Mountain House · The Central Valley</p>
+          <h1 style={{ margin: 0, fontFamily: serif, fontWeight: 400, fontSize: "clamp(48px, 7vw, 96px)", lineHeight: 1.02, maxWidth: 900, color: "#fff", textShadow: "0 2px 24px rgba(0,0,0,.45)" }}>Homes worth coming home to.</h1>
+          <p style={{ margin: "28px 0 40px", maxWidth: 560, fontSize: 18, lineHeight: 1.7, color: "#fff", textShadow: "0 1px 12px rgba(0,0,0,.6)" }}>
             Personal, bilingual representation for buyers and sellers across Tracy — backed by {c.teamName} at {c.brokerageName.replace(" Services", "")}. Se habla español.
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 16 }}>
