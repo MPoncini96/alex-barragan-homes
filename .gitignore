@@ -43,4 +43,3 @@ next-env.d.ts
 
 # local portal data (dev only; production uses Vercel Blob)
 /.data
-/public/uploads
