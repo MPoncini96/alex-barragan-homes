@@ -1,10 +1,10 @@
 {
   "theme": "noir",
-  "colors": {},
+  "colors": null,
   "agent": {
     "name": "Alex Barragan",
     "phone": "[(209) XXX-XXXX]",
-    "email": "[alex@alexbarraganhomes.com]",
+    "email": "barraganalex93@gmail.com",
     "bio": "[Alex's story — two or three sentences on growing up in or around Tracy, why he got into real estate, and how he works with clients.]",
     "replyPromise": "< 1 hr",
     "interoProfileUrl": "https://www.intero.com"
