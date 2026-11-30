@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
   const site = process.env.NEXT_PUBLIC_SITE_URL || "https://alexbarraganhomes.com";
   return {
     rules: live
-      ? [{ userAgent: "*", allow: "/", disallow: ["/preview/"] }]
+      ? [{ userAgent: "*", allow: "/", disallow: ["/preview/", "/admin/"] }]
       : [{ userAgent: "*", disallow: "/" }],
     sitemap: `${site}/sitemap.xml`,
   };

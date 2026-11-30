@@ -1,0 +1,162 @@
+# Sveltia CMS config — https://sveltiacms.app
+# Alex signs in at https://alexbarraganhomes.com/admin/ with GitHub.
+# Every save commits to main, which triggers the GitHub Pages workflow (live in ~1–2 min).
+# Admin-only fields (licensing, brokerage, team stats) live in content/compliance.json and are
+# intentionally NOT exposed here.
+
+backend:
+  name: github
+  repo: MPoncini96/alex-barragan-homes
+  branch: main
+  # Uncomment after deploying sveltia-cms-auth (see ADMIN.md). Until then use "Sign In with Token".
+  # base_url: https://sveltia-cms-auth.YOUR-SUBDOMAIN.workers.dev
+  commit_messages:
+    update: "Site content: update {{collection}} ({{author-login}})"
+    uploadMedia: "Upload photo {{path}} ({{author-login}})"
+    deleteMedia: "Delete photo {{path}} ({{author-login}})"
+
+media_folder: /public/uploads
+public_folder: /uploads
+
+site_url: https://alexbarraganhomes.com
+display_url: https://alexbarraganhomes.com
+logo_url: /favicon.ico
+
+collections:
+  - name: site
+    label: Website
+    files:
+      - name: content
+        label: Website content
+        file: /content/site.json
+        format: json
+        description: Everything on Alex's site. Pick a design, adjust colors (leave a color empty for the design's default), swap photos, and edit listings, areas and reviews. Preview each design at /preview/noir/, /preview/gallery/, /preview/estate/, /preview/statement/, /preview/valley/.
+        fields:
+          - label: Design
+            name: theme
+            widget: select
+            options:
+              - { label: "Noir — Dark, cinematic, gold accents. Full-bleed hero photo.", value: noir }
+              - { label: "Gallery — Bright, minimal, search-first. Lets the photos do the talking.", value: gallery }
+              - { label: "Estate — Classic fine-homes look. Navy and brass, centered serif logo.", value: estate }
+              - { label: "Statement — Bold, oversized type with a bright accent. Young and confident.", value: statement }
+              - { label: "Valley — Warm and friendly. Olive and clay, rounded shapes, relocation focus.", value: valley }
+          - label: Color overrides
+            name: colors
+            widget: object
+            required: false
+            fields:
+              - label: "Noir colors"
+                name: noir
+                widget: object
+                collapsed: true
+                required: false
+                fields:
+                  - { label: "Accent (default #C9A96E; suggested #C9A96E, #D4D4D4, #B88A6A, #8FA7B8)", name: accent, widget: color, required: false, allowInput: true }
+                  - { label: "Background (default #111111; suggested #111111, #0F1A24, #1A1714)", name: ground, widget: color, required: false, allowInput: true }
+                  - { label: "Panel (default #1A1918; suggested #1A1918, #16222E, #221E1A)", name: panel, widget: color, required: false, allowInput: true }
+                  - { label: "Text (default #F4F1EC)", name: ink, widget: color, required: false, allowInput: true }
+                  - { label: "Secondary text (default #ABA49A)", name: muted, widget: color, required: false, allowInput: true }
+              - label: "Gallery colors"
+                name: gallery
+                widget: object
+                collapsed: true
+                required: false
+                fields:
+                  - { label: "Accent (default #111111; suggested #111111, #1F3A5F, #2F5D50, #8A4B2A)", name: accent, widget: color, required: false, allowInput: true }
+                  - { label: "Background (default #FFFFFF; suggested #FFFFFF, #FAF8F5)", name: ground, widget: color, required: false, allowInput: true }
+                  - { label: "Panel (default #F5F4F1; suggested #F5F4F1, #EEF1F4, #F3F0EA)", name: panel, widget: color, required: false, allowInput: true }
+                  - { label: "Text (default #111111)", name: ink, widget: color, required: false, allowInput: true }
+                  - { label: "Secondary text (default #5C5C5C)", name: muted, widget: color, required: false, allowInput: true }
+                  - { label: "Lines (default #DDDAD5)", name: line, widget: color, required: false, allowInput: true }
+              - label: "Estate colors"
+                name: estate
+                widget: object
+                collapsed: true
+                required: false
+                fields:
+                  - { label: "Accent (default #1C2B45; suggested #1C2B45, #2E3B2F, #3B2430, #222222)", name: accent, widget: color, required: false, allowInput: true }
+                  - { label: "Brass (default #8A6D3B; suggested #8A6D3B, #7A5C48, #5E6B78)", name: brass, widget: color, required: false, allowInput: true }
+                  - { label: "Background (default #FBF9F5; suggested #FBF9F5, #FFFFFF)", name: ground, widget: color, required: false, allowInput: true }
+                  - { label: "Panel (default #F1ECE3)", name: panel, widget: color, required: false, allowInput: true }
+                  - { label: "Text (default #1C2B45)", name: ink, widget: color, required: false, allowInput: true }
+                  - { label: "Secondary text (default #55607A)", name: muted, widget: color, required: false, allowInput: true }
+                  - { label: "Lines (default #DCD5C8)", name: line, widget: color, required: false, allowInput: true }
+              - label: "Statement colors"
+                name: statement
+                widget: object
+                collapsed: true
+                required: false
+                fields:
+                  - { label: "Accent (default #F0562A; suggested #F0562A, #E8C547, #7FB7A4, #9AB0FF)", name: accent, widget: color, required: false, allowInput: true }
+                  - { label: "Background (default #F4F2ED; suggested #F4F2ED, #FFFFFF)", name: ground, widget: color, required: false, allowInput: true }
+                  - { label: "Text (default #0E0E0E; suggested #0E0E0E, #14213D)", name: ink, widget: color, required: false, allowInput: true }
+                  - { label: "Secondary text (default #55534F)", name: muted, widget: color, required: false, allowInput: true }
+              - label: "Valley colors"
+                name: valley
+                widget: object
+                collapsed: true
+                required: false
+                fields:
+                  - { label: "Accent (default #3F4A33; suggested #3F4A33, #2F4858, #5A3E36, #2B2A26)", name: accent, widget: color, required: false, allowInput: true }
+                  - { label: "Clay (default #9A4F2E; suggested #9A4F2E, #8C6A2F, #6E5A8A)", name: clay, widget: color, required: false, allowInput: true }
+                  - { label: "Background (default #FAF6EF; suggested #FAF6EF, #FFFFFF, #F4F1EA)", name: ground, widget: color, required: false, allowInput: true }
+                  - { label: "Panel (default #EFE7DA)", name: panel, widget: color, required: false, allowInput: true }
+                  - { label: "Text (default #2B2A26)", name: ink, widget: color, required: false, allowInput: true }
+                  - { label: "Secondary text (default #5F5B52)", name: muted, widget: color, required: false, allowInput: true }
+                  - { label: "Lines (default #E2D9CA)", name: line, widget: color, required: false, allowInput: true }
+          - label: About Alex
+            name: agent
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Phone, name: phone, widget: string }
+              - { label: Email, name: email, widget: string }
+              - { label: Bio, name: bio, widget: text }
+              - { label: "Reply time (e.g. < 1 hr)", name: replyPromise, widget: string }
+              - { label: Intero profile link, name: interoProfileUrl, widget: string }
+          - label: Photos
+            name: photos
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Main photo (wide, about 2400x1350)", name: hero, widget: image, required: false }
+              - { label: Headshot, name: headshot, widget: image, required: false }
+              - { label: Lifestyle photo, name: lifestyle, widget: image, required: false }
+              - { label: Sold / closing photo, name: sold, widget: image, required: false }
+          - label: Listings
+            name: listings
+            widget: list
+            collapsed: true
+            summary: "{{fields.address}} · {{fields.status}}"
+            fields:
+              - { name: id, widget: hidden }
+              - { label: Address, name: address, widget: string }
+              - { label: Area / neighborhood, name: area, widget: string }
+              - { label: Price, name: price, widget: string }
+              - { label: Beds, name: beds, widget: string }
+              - { label: Baths, name: baths, widget: string }
+              - { label: Square feet, name: sqft, widget: string }
+              - { label: Status, name: status, widget: select, options: ["For sale", "New", "Pending", "Sold"] }
+              - { label: Photo, name: photo, widget: image, required: false }
+              - { label: Link to listing, name: url, widget: string }
+          - label: Areas served
+            name: areas
+            widget: list
+            collapsed: true
+            summary: "{{fields.name}}"
+            fields:
+              - { name: id, widget: hidden }
+              - { label: Name, name: name, widget: string }
+              - { label: Short description, name: blurb, widget: text }
+              - { label: Photo, name: photo, widget: image, required: false }
+          - label: Reviews
+            name: reviews
+            widget: list
+            collapsed: true
+            summary: "{{fields.name}}"
+            fields:
+              - { name: id, widget: hidden }
+              - { label: Quote, name: quote, widget: text }
+              - { label: Client name, name: name, widget: string }
