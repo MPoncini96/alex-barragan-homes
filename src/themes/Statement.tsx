@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import type { Settings } from "@/lib/types";
 import { LeadForm } from "@/components/LeadForm";
 import { OpenHouses } from "@/components/OpenHouses";
+import { ListingPhotos } from "@/components/ListingPhotos";
 import { Logo, Ph, ThemeFonts, fit, mailHref, telHref } from "@/components/site-parts";
 import { isPlaceholder } from "@/lib/defaults";
 import { THEMES, colorVars } from "./meta";
@@ -41,7 +42,7 @@ export default function Statement({ s }: { s: Settings }) {
         </h1>
         <div style={{ marginTop: 40, display: "grid", gridTemplateColumns: fit(320), gap: 24, alignItems: "end" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 28, paddingBottom: 8 }}>
-            <p style={{ margin: 0, fontSize: 26, lineHeight: 1.3, fontWeight: 500, maxWidth: 420 }}>New-agent hustle. Twenty years of {c.teamName} behind it. Se habla español.</p>
+            <p style={{ margin: 0, fontSize: 26, lineHeight: 1.3, fontWeight: 500, maxWidth: 420 }}>{s.hero.subtext || `New-agent hustle. Twenty years of ${c.teamName} behind it. Se habla español.`}</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
               <a href="#value" style={{ background: "var(--accent)", color: "#0E0E0E", padding: "18px 26px", fontSize: 16, fontWeight: 800, textDecoration: "none" }}>Price my home →</a>
               <a href={c.teamUrl} style={{ border: "2px solid var(--ink)", padding: "16px 24px", fontSize: 16, fontWeight: 800, textDecoration: "none" }}>Browse homes</a>
@@ -68,7 +69,7 @@ export default function Statement({ s }: { s: Settings }) {
           {s.listings.slice(0, 3).map((l, i) => (
             <a key={l.id} href={l.url || c.teamUrl} style={{ borderTop: "3px solid var(--ink)", paddingTop: 18, textDecoration: "none" }}>
               <p style={{ margin: "0 0 16px", fontSize: 64, fontWeight: 900, letterSpacing: "-.04em", lineHeight: 1 }}>0{i + 1}</p>
-              <Ph src={l.photo} label={`Listing photo ${i + 1}`} alt={l.address} style={{ aspectRatio: "4 / 5" }} />
+              <ListingPhotos main={l.photo} more={l.morePhotos} label={`Listing photo ${i + 1}`} alt={l.address} style={{ aspectRatio: "4 / 5" }} />
               <h3 style={{ margin: "18px 0 4px", fontSize: 26, fontWeight: 800, letterSpacing: "-.02em" }}>{l.status === "Sold" ? `Sold · ${l.price}` : l.price}</h3>
               <p style={{ margin: 0, fontSize: 16, color: "var(--muted)" }}>{l.address} · {l.area} · {l.beds} bd / {l.baths} ba</p>
             </a>

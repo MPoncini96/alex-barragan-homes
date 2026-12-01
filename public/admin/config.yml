@@ -134,6 +134,15 @@ collections:
               - { label: "Team paragraph (shown under the bio; leave empty to hide)", name: teamBlurb, widget: text, required: false }
               - { label: "Reply time (e.g. < 1 hr)", name: replyPromise, widget: string }
               - { label: Intero profile link, name: interoProfileUrl, widget: string }
+          - label: Hero text (top of the page)
+            name: hero
+            widget: object
+            collapsed: true
+            hint: Leave a field empty to use the chosen design's own wording.
+            fields:
+              - { label: Small line above the headline, name: eyebrow, widget: string, required: false }
+              - { label: Headline, name: headline, widget: string, required: false }
+              - { label: Text under the headline, name: subtext, widget: text, required: false }
           - label: Photos
             name: photos
             widget: object
@@ -157,7 +166,8 @@ collections:
               - { label: Baths, name: baths, widget: string }
               - { label: Square feet, name: sqft, widget: string }
               - { label: Status, name: status, widget: select, options: ["For sale", "New", "Pending", "Sold"] }
-              - { label: Photo, name: photo, widget: image, required: false }
+              - { label: Main photo, name: photo, widget: image, required: false }
+              - { label: More photos (optional, swipeable on the card), name: morePhotos, widget: image, multiple: true, required: false }
               - { label: Link to listing, name: url, widget: string }
           - label: Reviews
             name: reviews

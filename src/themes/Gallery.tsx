@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import type { Settings } from "@/lib/types";
 import { LeadForm } from "@/components/LeadForm";
 import { OpenHouses } from "@/components/OpenHouses";
+import { ListingPhotos } from "@/components/ListingPhotos";
 import { Logo, Ph, ThemeFonts, fit, mailHref, telHref } from "@/components/site-parts";
 import { isPlaceholder } from "@/lib/defaults";
 import { THEMES, colorVars } from "./meta";
@@ -42,10 +43,10 @@ export default function Gallery({ s }: { s: Settings }) {
 
       <section id="top" style={{ ...wrap, paddingTop: 56, display: "flex", flexWrap: "wrap", gap: 48, alignItems: "stretch" }}>
         <div style={{ flex: "1 1 440px", display: "flex", flexDirection: "column", justifyContent: "center", padding: "40px 0" }}>
-          <p style={{ margin: "0 0 24px", fontSize: 14, fontWeight: 600, letterSpacing: ".14em", textTransform: "uppercase", color: "var(--muted)" }}>Real estate in Tracy, CA</p>
-          <h1 style={{ margin: 0, fontSize: "clamp(48px, 6vw, 84px)", lineHeight: 1, fontWeight: 600, letterSpacing: "-.035em" }}>Find your place in the Valley.</h1>
+          <p style={{ margin: "0 0 24px", fontSize: 14, fontWeight: 600, letterSpacing: ".14em", textTransform: "uppercase", color: "var(--muted)" }}>{s.hero.eyebrow || "Real estate in Tracy, CA"}</p>
+          <h1 style={{ margin: 0, fontSize: "clamp(48px, 6vw, 84px)", lineHeight: 1, fontWeight: 600, letterSpacing: "-.035em" }}>{s.hero.headline || "Find your place in the Valley."}</h1>
           <p style={{ margin: "28px 0 36px", maxWidth: 480, fontSize: 19, lineHeight: 1.6, color: "var(--muted)" }}>
-            Buying, selling or just curious what&apos;s out there? Start with a local, bilingual agent backed by {c.teamName} at {broker.replace(" Real Estate", "")}.
+            {s.hero.subtext || `Buying, selling or just curious what's out there? Start with a local, bilingual agent backed by ${c.teamName} at ${broker.replace(" Real Estate", "")}.`}
           </p>
           <form action={c.teamUrl} target="_blank" style={{ display: "flex", flexWrap: "wrap", gap: 8, border: "1px solid var(--line)", borderRadius: 999, padding: 8, maxWidth: 560 }}>
             <label htmlFor="g-q" className="sr">City, neighborhood or address</label>
@@ -72,7 +73,7 @@ export default function Gallery({ s }: { s: Settings }) {
         <div style={{ display: "grid", gridTemplateColumns: fit(380), gap: 28 }}>
           {l1 && (
             <a href={l1.url || c.teamUrl} style={{ gridRow: "span 2", display: "flex", flexDirection: "column", textDecoration: "none" }}>
-              <Ph src={l1.photo} label="Listing photo 1 · large" alt={l1.address} style={{ flex: "1 1 auto", minHeight: 520, borderRadius: 4 }} />
+              <ListingPhotos main={l1.photo} more={l1.morePhotos} label="Listing photo 1 · large" alt={l1.address} style={{ flex: "1 1 auto", minHeight: 520, borderRadius: 4 }} />
               <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 8, marginTop: 18 }}>
                 <h3 style={{ margin: 0, fontSize: 22, fontWeight: 600 }}>{l1.price}</h3>
                 <span style={{ fontSize: 13, fontWeight: 600, letterSpacing: ".1em", textTransform: "uppercase", border: "1px solid var(--ink)", padding: "4px 10px" }}>{l1.status}</span>
@@ -82,7 +83,7 @@ export default function Gallery({ s }: { s: Settings }) {
           )}
           {rest.slice(0, 2).map((l, i) => (
             <a key={l.id} href={l.url || c.teamUrl} style={{ textDecoration: "none" }}>
-              <Ph src={l.photo} label={`Listing photo ${i + 2}`} alt={l.address} style={{ aspectRatio: "16 / 10", borderRadius: 4 }} />
+              <ListingPhotos main={l.photo} more={l.morePhotos} label={`Listing photo ${i + 2}`} alt={l.address} style={{ aspectRatio: "16 / 10", borderRadius: 4 }} />
               <h3 style={{ margin: "18px 0 0", fontSize: 22, fontWeight: 600 }}>{l.price}{l.status === "Sold" ? " · Sold" : ""}</h3>
               <p style={{ margin: "6px 0 0", color: "var(--muted)" }}>{l.address}, {l.area} · {l.beds} bd · {l.baths} ba</p>
             </a>

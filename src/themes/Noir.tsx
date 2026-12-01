@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import type { Settings } from "@/lib/types";
 import { LeadForm } from "@/components/LeadForm";
 import { OpenHouses } from "@/components/OpenHouses";
+import { ListingPhotos } from "@/components/ListingPhotos";
 import { Logo, Ph, ThemeFonts, fit, mailHref, telHref } from "@/components/site-parts";
 import { isPlaceholder } from "@/lib/defaults";
 import { THEMES, colorVars } from "./meta";
@@ -40,10 +41,10 @@ export default function Noir({ s }: { s: Settings }) {
         {/* Scrim: darkest behind the text (left/bottom) so the copy stays readable on bright daytime photos. */}
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(8,8,8,.78) 0%, rgba(8,8,8,.55) 45%, rgba(8,8,8,.12) 85%), linear-gradient(0deg, rgba(8,8,8,.55) 0%, rgba(8,8,8,0) 55%), rgba(8,8,8,.18)" }} />
         <div style={{ ...wrap, position: "relative", width: "100%", paddingBottom: 96 }}>
-          <p style={{ ...eyebrow, marginBottom: 20, textShadow: "0 1px 10px rgba(0,0,0,.7)" }}>Tracy · Mountain House · The Central Valley</p>
-          <h1 style={{ margin: 0, fontFamily: serif, fontWeight: 400, fontSize: "clamp(48px, 7vw, 96px)", lineHeight: 1.02, maxWidth: 900, color: "#fff", textShadow: "0 2px 24px rgba(0,0,0,.45)" }}>Homes worth coming home to.</h1>
+          <p style={{ ...eyebrow, marginBottom: 20, textShadow: "0 1px 10px rgba(0,0,0,.7)" }}>{s.hero.eyebrow || "Tracy · Mountain House · The Central Valley"}</p>
+          <h1 style={{ margin: 0, fontFamily: serif, fontWeight: 400, fontSize: "clamp(48px, 7vw, 96px)", lineHeight: 1.02, maxWidth: 900, color: "#fff", textShadow: "0 2px 24px rgba(0,0,0,.45)" }}>{s.hero.headline || "Homes worth coming home to."}</h1>
           <p style={{ margin: "28px 0 40px", maxWidth: 560, fontSize: 18, lineHeight: 1.7, color: "#fff", textShadow: "0 1px 12px rgba(0,0,0,.6)" }}>
-            Personal, bilingual representation for buyers and sellers across Tracy — backed by {c.teamName} at {c.brokerageName.replace(" Services", "")}. Se habla español.
+            {s.hero.subtext || `Personal, bilingual representation for buyers and sellers across Tracy — backed by ${c.teamName} at ${c.brokerageName.replace(" Services", "")}. Se habla español.`}
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 16 }}>
             <a href="#value" style={btnSolid}>What&apos;s my home worth?</a>
@@ -83,7 +84,7 @@ export default function Noir({ s }: { s: Settings }) {
         <div style={{ display: "grid", gridTemplateColumns: fit(300), gap: 32 }}>
           {listings.map((l, i) => (
             <a key={l.id} href={l.url || c.teamUrl} style={{ textDecoration: "none", color: "var(--ink)" }}>
-              <Ph src={l.photo} label={`Listing photo ${i + 1}`} alt={l.address} style={{ aspectRatio: "4 / 3" }} />
+              <ListingPhotos main={l.photo} more={l.morePhotos} label={`Listing photo ${i + 1}`} alt={l.address} style={{ aspectRatio: "4 / 3" }} />
               <p style={{ margin: "22px 0 6px", fontSize: 12, letterSpacing: ".22em", textTransform: "uppercase", color: l.status === "Sold" ? "var(--muted)" : "var(--accent)" }}>{l.status}</p>
               <h3 style={{ margin: "0 0 8px", fontFamily: serif, fontWeight: 500, fontSize: 28 }}>{l.address}</h3>
               <p style={{ margin: 0, color: "var(--muted)", fontSize: 15 }}>{l.area} · {l.beds} bd · {l.baths} ba · {l.sqft} sq ft</p>

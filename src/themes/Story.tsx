@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import type { Settings } from "@/lib/types";
 import { LeadForm } from "@/components/LeadForm";
 import { OpenHouses } from "@/components/OpenHouses";
+import { ListingPhotos } from "@/components/ListingPhotos";
 import { Ph, ThemeFonts, fit, mailHref, telHref } from "@/components/site-parts";
 import { isPlaceholder } from "@/lib/defaults";
 import { THEMES, colorVars } from "./meta";
@@ -121,7 +122,7 @@ export default function Story({ s }: { s: Settings }) {
         <div className="st-beam" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="st-logo" src="/brand/ab-logo.png" alt={`${a.name} Homes`} width={520} height={261} />
-        <h1 style={{ margin: "48px 24px 0", fontWeight: 400, fontSize: "clamp(28px, 3.6vw, 46px)", letterSpacing: "-.02em", lineHeight: 1.15 }}>{story.tagline}</h1>
+        <h1 style={{ margin: "48px 24px 0", fontWeight: 400, fontSize: "clamp(28px, 3.6vw, 46px)", letterSpacing: "-.02em", lineHeight: 1.15 }}>{story.tagline || s.hero.headline}</h1>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "center", marginTop: 28 }}>
           <a href="#why" style={pillSolid}>Come in</a>
           <a href={textHref} style={pillGhost}>Text Alex</a>
@@ -159,7 +160,7 @@ export default function Story({ s }: { s: Settings }) {
         <div style={{ display: "grid", gridTemplateColumns: fit(300), gap: 20 }}>
           {listings.map((l, i) => (
             <a key={l.id} href={l.url} className="st-card">
-              <Ph src={l.photo} label={`Listing photo ${i + 1}`} alt={l.address} style={{ aspectRatio: "4 / 3" }} />
+              <ListingPhotos main={l.photo} more={l.morePhotos} label={`Listing photo ${i + 1}`} alt={l.address} style={{ aspectRatio: "4 / 3" }} />
               <div style={{ padding: "18px 22px 22px" }}>
                 <p style={{ margin: 0, fontSize: 12, letterSpacing: ".18em", textTransform: "uppercase", color: "var(--accent)" }}>{l.status}</p>
                 <p style={{ margin: "8px 0 4px", fontSize: 22, fontWeight: 600 }}>{l.price}</p>

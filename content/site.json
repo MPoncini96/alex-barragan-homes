@@ -10,6 +10,11 @@
     "replyPromise": "< 1 hr",
     "interoProfileUrl": "https://www.intero.com"
   },
+  "hero": {
+    "eyebrow": "Tracy · Mountain House · The Central Valley",
+    "headline": "Homes worth coming home to.",
+    "subtext": "Personal, bilingual representation for buyers and sellers across Tracy — backed by Team Barragan at Intero Real Estate. Se habla español."
+  },
   "photos": {
     "hero": "/uploads/hero-home.jpg",
     "headshot": "/uploads/alex-headshot.jpg",

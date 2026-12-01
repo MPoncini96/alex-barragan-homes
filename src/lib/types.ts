@@ -15,6 +15,8 @@ export type Listing = {
   sqft: string;
   status: string; // "For sale" | "New" | "Pending" | "Sold" ...
   photo: string | null;
+  /** Extra photos (shown as a swipeable strip on the card). */
+  morePhotos?: string[];
   url: string;
 };
 
@@ -51,6 +53,13 @@ export type Story = {
   steps: { title: string; text: string }[];
 };
 
+/** Hero text. Empty fields fall back to each design's own wording. */
+export type Hero = {
+  eyebrow: string;
+  headline: string;
+  subtext: string;
+};
+
 export type Settings = {
   /** Version id of the saved snapshot this came from ("default" if never saved). */
   versionId: string;
@@ -78,6 +87,7 @@ export type Settings = {
   listings: Listing[];
   areas: Area[];
   reviews: Review[];
+  hero: Hero;
   openHouses: OpenHouses;
   story: Story;
   /** Admin-only fields: licensing, brokerage and attributed team stats. */

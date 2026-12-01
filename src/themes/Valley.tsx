@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import type { Settings } from "@/lib/types";
 import { LeadForm } from "@/components/LeadForm";
 import { OpenHouses } from "@/components/OpenHouses";
+import { ListingPhotos } from "@/components/ListingPhotos";
 import { Logo, Ph, ThemeFonts, fit, mailHref, telHref } from "@/components/site-parts";
 import { isPlaceholder } from "@/lib/defaults";
 import { THEMES, colorVars } from "./meta";
@@ -41,8 +42,9 @@ export default function Valley({ s }: { s: Settings }) {
           {/* Scrim: darker behind the centered copy so it stays readable on bright daytime photos. */}
           <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 70% 60% at 50% 50%, rgba(22,20,16,.62) 0%, rgba(22,20,16,.45) 60%, rgba(22,20,16,.3) 100%)" }} />
           <div style={{ position: "relative", textAlign: "center", padding: "48px 24px", maxWidth: 860 }}>
-            <h1 style={{ margin: "0 0 20px", fontFamily: serif, fontWeight: 300, fontSize: "clamp(46px, 6.5vw, 88px)", lineHeight: 1.02, color: "#fff", textShadow: "0 2px 24px rgba(0,0,0,.45)" }}>More space. More sky.<br /><i>More home.</i></h1>
-            <p style={{ margin: "0 0 36px", fontSize: 19, lineHeight: 1.6, color: "#fff", textShadow: "0 1px 12px rgba(0,0,0,.6)" }}>Helping families find their place in Tracy and the Valley — and helping homeowners sell for what they&apos;re worth.</p>
+            {s.hero.eyebrow && <p style={{ margin: "0 0 16px", fontSize: 13, fontWeight: 600, letterSpacing: ".2em", textTransform: "uppercase", color: "#fff", textShadow: "0 1px 10px rgba(0,0,0,.7)" }}>{s.hero.eyebrow}</p>}
+            <h1 style={{ margin: "0 0 20px", fontFamily: serif, fontWeight: 300, fontSize: "clamp(46px, 6.5vw, 88px)", lineHeight: 1.02, color: "#fff", textShadow: "0 2px 24px rgba(0,0,0,.45)" }}>{s.hero.headline || <>More space. More sky.<br /><i>More home.</i></>}</h1>
+            <p style={{ margin: "0 0 36px", fontSize: 19, lineHeight: 1.6, color: "#fff", textShadow: "0 1px 12px rgba(0,0,0,.6)" }}>{s.hero.subtext || "Helping families find their place in Tracy and the Valley — and helping homeowners sell for what they're worth."}</p>
             <div style={{ display: "inline-flex", flexWrap: "wrap", justifyContent: "center", gap: 6, background: "#fff", padding: 8, borderRadius: 999 }}>
               <a href={c.teamUrl} style={{ ...pill, padding: "14px 26px" }}>I&apos;m buying</a>
               <a href="#value" style={{ color: "var(--ink)", padding: "14px 26px", borderRadius: 999, fontSize: 15, fontWeight: 600, textDecoration: "none" }}>I&apos;m selling</a>
@@ -79,7 +81,7 @@ export default function Valley({ s }: { s: Settings }) {
           <div style={{ display: "grid", gridTemplateColumns: fit(290), gap: 24 }}>
             {s.listings.slice(0, 3).map((l, i) => (
               <a key={l.id} href={l.url || c.teamUrl} style={{ background: "#fff", borderRadius: 20, overflow: "hidden", textDecoration: "none" }}>
-                <Ph src={l.photo} label={`Listing photo ${i + 1}`} alt={l.address} style={{ aspectRatio: "4 / 3" }} />
+                <ListingPhotos main={l.photo} more={l.morePhotos} label={`Listing photo ${i + 1}`} alt={l.address} style={{ aspectRatio: "4 / 3" }} />
                 <div style={{ padding: "22px 24px 26px" }}>
                   <p style={{ ...eyebrow, margin: "0 0 6px", fontSize: 13, letterSpacing: ".1em" }}>{l.area}{l.status !== "For sale" ? ` · ${l.status}` : ""}</p>
                   <h3 style={{ margin: "0 0 6px", fontFamily: serif, fontWeight: 400, fontSize: 26, color: "#2B2A26" }}>{l.price}</h3>

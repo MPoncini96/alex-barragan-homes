@@ -37,6 +37,7 @@ export const DEFAULT_SETTINGS: Settings = {
     { id: "r2", quote: "[Team Barragan client review #2]", name: "[Client name]" },
     { id: "r3", quote: "[Team Barragan client review #3]", name: "[Client name]" },
   ],
+  hero: { eyebrow: "", headline: "", subtext: "" },
   openHouses: {
     enabled: true,
     title: "Open houses near Manteca",
@@ -135,6 +136,7 @@ export function normalizeSettings(raw: unknown): Settings {
       lines: Array.isArray(r.story?.lines) ? r.story.lines : d.story.lines,
       steps: Array.isArray(r.story?.steps) ? r.story.steps : d.story.steps,
     },
+    hero: { ...d.hero, ...(r.hero ?? {}) },
     openHouses: {
       ...d.openHouses,
       ...(r.openHouses ?? {}),

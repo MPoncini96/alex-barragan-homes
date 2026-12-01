@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import type { Settings } from "@/lib/types";
 import { LeadForm } from "@/components/LeadForm";
 import { OpenHouses } from "@/components/OpenHouses";
+import { ListingPhotos } from "@/components/ListingPhotos";
 import { Logo, Ph, ThemeFonts, fit, mailHref, telHref } from "@/components/site-parts";
 import { isPlaceholder } from "@/lib/defaults";
 import { THEMES, colorVars } from "./meta";
@@ -50,9 +51,9 @@ export default function Estate({ s }: { s: Settings }) {
       <section id="top" style={{ ...wrap, paddingTop: 40, position: "relative" }}>
         <Ph src={p.hero} label="Hero photo · estate exterior · 2400×1350" alt="Featured estate exterior" style={{ height: "min(680px, 70vh)", minHeight: 360 }} />
         <div style={{ position: "relative", margin: "-180px 0 0 clamp(0px, 4vw, 48px)", maxWidth: 560, background: "var(--ground)", padding: "clamp(28px, 4vw, 48px)", boxShadow: "0 20px 60px rgba(28,43,69,.12)" }}>
-          <p style={{ ...eyebrow, marginBottom: 16 }}>{c.teamName} · {broker}</p>
-          <h1 style={{ margin: "0 0 20px", fontFamily: serif, fontWeight: 400, fontSize: "clamp(38px, 4.5vw, 58px)", lineHeight: 1.08 }}>An exceptional home deserves <i>exceptional</i> care.</h1>
-          <p style={{ margin: "0 0 32px", fontSize: 17, lineHeight: 1.7, color: "var(--muted)" }}>Detail-driven, bilingual representation for buyers and sellers across Tracy and San Joaquin County, with two decades of team experience behind it.</p>
+          <p style={{ ...eyebrow, marginBottom: 16 }}>{s.hero.eyebrow || `${c.teamName} · ${broker}`}</p>
+          <h1 style={{ margin: "0 0 20px", fontFamily: serif, fontWeight: 400, fontSize: "clamp(38px, 4.5vw, 58px)", lineHeight: 1.08 }}>{s.hero.headline || <>An exceptional home deserves <i>exceptional</i> care.</>}</h1>
+          <p style={{ margin: "0 0 32px", fontSize: 17, lineHeight: 1.7, color: "var(--muted)" }}>{s.hero.subtext || "Detail-driven, bilingual representation for buyers and sellers across Tracy and San Joaquin County, with two decades of team experience behind it."}</p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 14 }}>
             <a href="#contact" style={btn}>Schedule a consultation</a>
             <a href="#value" style={{ ...caps, border: "1px solid var(--accent)", padding: "16px 28px" }}>Value my home</a>
@@ -67,7 +68,7 @@ export default function Estate({ s }: { s: Settings }) {
         </div>
         {feat && (
           <div style={{ display: "flex", flexWrap: "wrap", gap: 48, alignItems: "center", marginBottom: 64 }}>
-            <Ph src={feat.photo} label="Featured listing · main photo" alt={feat.address} style={{ flex: "1.4 1 520px", aspectRatio: "3 / 2" }} />
+            <ListingPhotos main={feat.photo} more={feat.morePhotos} label="Featured listing · main photo" alt={feat.address} style={{ flex: "1.4 1 520px", aspectRatio: "3 / 2" }} />
             <div style={{ flex: "1 1 340px" }}>
               <p style={{ ...eyebrow, marginBottom: 10, letterSpacing: ".26em" }}>{feat.area}{feat.status !== "For sale" ? ` · ${feat.status}` : ""}</p>
               <h3 style={{ margin: "0 0 16px", fontFamily: serif, fontWeight: 400, fontSize: 38, lineHeight: 1.15 }}>{feat.address}</h3>
@@ -84,7 +85,7 @@ export default function Estate({ s }: { s: Settings }) {
         <div style={{ display: "grid", gridTemplateColumns: fit(260), gap: 28 }}>
           {rest.slice(0, 3).map((l, i) => (
             <a key={l.id} href={l.url || c.teamUrl} style={{ textDecoration: "none" }}>
-              <Ph src={l.photo} label={`Listing ${i + 2}`} alt={l.address} style={{ aspectRatio: "4 / 3" }} />
+              <ListingPhotos main={l.photo} more={l.morePhotos} label={`Listing ${i + 2}`} alt={l.address} style={{ aspectRatio: "4 / 3" }} />
               <p style={{ margin: "16px 0 4px", fontFamily: serif, fontSize: 22 }}>{l.address}</p>
               <p style={{ margin: 0, color: "var(--muted)", fontSize: 15 }}>{l.area} · {l.status === "Sold" ? "Sold" : l.price}</p>
             </a>
