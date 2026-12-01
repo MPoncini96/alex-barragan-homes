@@ -5,7 +5,7 @@
     "name": "Alex Barragan",
     "phone": "(209)471-0669",
     "email": "barraganalex93@gmail.com",
-    "bio": "Alex grew up in Manteca, where he played soccer, starred on the Manteca High tennis team and kicked for the varsity football team before going on to play rugby at Stanislaus State. He brings that same competitive drive to every negotiation, fighting for the best price and terms whether you're buying or selling. A husband and father of three, Alex got into real estate to build something lasting for his kids, and his faith and family guide how he treats every client.",
+    "bio": "Alex grew up in Manteca, where he played soccer, starred on the Manteca High tennis team and kicked for the varsity football team before going on to play rugby for the Modesto Harlems while in college at Stanislaus State. He brings that same competitive drive to every negotiation, fighting for the best price and terms whether you're buying or selling. A husband and father of three, Alex got into real estate to build something lasting for his kids, and his faith and family guide how he treats every client.",
     "teamBlurb": "Alex is part of Team Barragan at Intero Real Estate, led by Juan Barragan. You get a new agent's hustle and fast replies, with two decades of team experience behind every deal. Se habla español.",
     "replyPromise": "< 1 hr",
     "interoProfileUrl": "https://www.intero.com"
@@ -64,13 +64,6 @@
       "status": "Sold",
       "photo": null,
       "url": "https://www.thebarraganteam.com"
-    }
-  ],
-  "areas": [
-    {
-      "name": "Manteca",
-      "blurb": "--",
-      "photo": ""
     }
   ],
   "reviews": [
@@ -194,5 +187,12 @@
         "text": "Still your guy for contractors, questions, and the next move."
       }
     ]
-  }
+  },
+  "areas": [
+    {
+      "blurb": "--",
+      "name": "Manteca",
+      "photo": ""
+    }
+  ]
 }
