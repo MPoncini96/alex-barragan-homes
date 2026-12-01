@@ -107,17 +107,6 @@ export default function Valley({ s }: { s: Settings }) {
 
       <OpenHouses s={s} h2={h2} radius={20} wrapWidth={1320} />
 
-      {s.areas.length > 0 && (
-        <section id="areas" style={{ ...wrap, paddingBottom: 96 }}>
-          <h2 style={{ ...h2, fontSize: 44, marginBottom: 28 }}>Neighborhood guides</h2>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-            {s.areas.map((ar) => (
-              <a key={ar.id} href="#contact" style={{ background: "var(--panel)", padding: "16px 26px", borderRadius: 999, fontSize: 17, fontWeight: 500, textDecoration: "none" }}>{ar.name}</a>
-            ))}
-          </div>
-        </section>
-        )}
-
       <section id="value" style={{ background: "var(--accent)", color: "#fff" }}>
         <div style={{ ...wrap, padding: "96px 32px", display: "flex", flexWrap: "wrap", gap: 56, alignItems: "center" }}>
           <div style={{ flex: "1 1 420px" }}>

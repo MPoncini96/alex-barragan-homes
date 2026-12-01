@@ -158,16 +158,6 @@ collections:
               - { label: Status, name: status, widget: select, options: ["For sale", "New", "Pending", "Sold"] }
               - { label: Photo, name: photo, widget: image, required: false }
               - { label: Link to listing, name: url, widget: string }
-          - label: Areas served
-            name: areas
-            widget: list
-            collapsed: true
-            summary: "{{fields.name}}"
-            fields:
-              - { name: id, widget: hidden }
-              - { label: Name, name: name, widget: string }
-              - { label: Short description, name: blurb, widget: text }
-              - { label: Photo, name: photo, widget: image, required: false }
           - label: Reviews
             name: reviews
             widget: list

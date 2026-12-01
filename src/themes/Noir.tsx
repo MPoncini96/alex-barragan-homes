@@ -19,7 +19,6 @@ const label: CSSProperties = { display: "flex", flexDirection: "column", gap: 8,
 export default function Noir({ s }: { s: Settings }) {
   const { agent: a, compliance: c, photos: p } = s;
   const listings = s.listings.slice(0, 3);
-  const areas = s.areas.slice(0, 4);
   const review = s.reviews[0];
 
   return (
@@ -119,21 +118,6 @@ export default function Noir({ s }: { s: Settings }) {
       </section>
 
       <OpenHouses s={s} h2={h2} wrapWidth={1280} />
-
-      {s.areas.length > 0 && (
-        <section id="areas" style={{ ...wrap, paddingBottom: 120 }}>
-          <h2 style={{ ...h2, marginBottom: 48 }}>Neighborhoods</h2>
-          <div style={{ display: "grid", gridTemplateColumns: fit(260), gap: 20 }}>
-            {areas.map((ar) => (
-              <a key={ar.id} href="#contact" style={{ textDecoration: "none" }}>
-                <Ph src={ar.photo} label="Area photo" alt={ar.name} style={{ position: "relative", aspectRatio: "3 / 4", alignItems: "flex-end", justifyContent: "flex-start" }}>
-                  <b style={{ position: "relative", padding: 24, font: `400 30px ${serif}`, color: "#fff", textShadow: "0 2px 12px rgba(0,0,0,.5)" }}>{ar.name}</b>
-                </Ph>
-              </a>
-            ))}
-          </div>
-        </section>
-        )}
 
       {review && (
         <section style={{ background: "var(--panel)" }}>

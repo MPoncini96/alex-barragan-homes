@@ -113,20 +113,6 @@ export default function Statement({ s }: { s: Settings }) {
 
       <OpenHouses s={s} h2={{ fontSize: 56, fontWeight: 900, letterSpacing: "-.03em" }} wrapWidth={1400} />
 
-      {s.areas.length > 0 && (
-        <section id="areas" style={{ ...wrap, paddingBottom: 112 }}>
-          <div style={{ display: "grid", gridTemplateColumns: fit(300), gap: 24 }}>
-            {s.areas.slice(0, 3).map((ar) => (
-              <a key={ar.id} href="#contact" style={{ textDecoration: "none" }}>
-                <Ph src={ar.photo} label="Area photo" alt={ar.name} style={{ position: "relative", minHeight: 360, alignItems: "flex-end", justifyContent: "flex-start" }}>
-                  <b style={{ position: "relative", margin: 20, background: "var(--ground)", padding: "10px 16px", fontSize: 28, fontWeight: 900, letterSpacing: "-.03em", textTransform: "uppercase" }}>{ar.name}</b>
-                </Ph>
-              </a>
-            ))}
-          </div>
-        </section>
-        )}
-
       <section id="value" style={{ background: "var(--accent)", color: "#0E0E0E" }}>
         <div style={{ ...wrap, padding: "96px 32px" }}>
           <h2 style={{ ...huge, marginBottom: 32, fontSize: "clamp(48px, 7vw, 104px)" }}>What&apos;s it worth?</h2>

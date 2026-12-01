@@ -1,6 +1,6 @@
 import type { Settings } from "./types";
 
-const TEAM_URL = "https://teambarragan.com";
+const TEAM_URL = "https://www.thebarraganteam.com";
 
 export const DEFAULT_SETTINGS: Settings = {
   versionId: "default",
