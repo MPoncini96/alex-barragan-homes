@@ -5,19 +5,19 @@
     "name": "Alex Barragan",
     "phone": "(209)471-0669",
     "email": "barraganalex93@gmail.com",
-    "bio": "Alex grew up in Manteca, where he played soccer, starred on the Manteca High tennis team and kicked for the varsity football team before going on to play rugby for the Modesto Harlems while in college at Stanislaus State. He brings that same competitive drive to every negotiation, fighting for the best price and terms whether you're buying or selling. A husband and father of three, Alex got into real estate to build something lasting for his kids, and his faith and family guide how he treats every client.",
-    "teamBlurb": "Alex is part of Team Barragan at Intero Real Estate, led by Juan Barragan. You get a new agent's hustle and fast replies, with two decades of team experience behind every deal. Se habla español.",
+    "bio": "Alex grew up in Manteca, where he played competitive soccer at young age and played for the Olympic Development Program, Alex starred on the Manteca High tennis team as number 1 singles junior year and senior year and kicked for the varsity football team before attending Stanislaus State University receiving his Bachelor's Degree in Kinesiology. During his time at Stan State Alex continued his rigorous competitive nature playing intermural sports, weightlifting and playing rugby for the Modesto Harlots. He brings that same competitive drive to every negotiation, fighting for the best price and terms whether you're buying or selling. After college Alex became a fitness manager for several years and even competed in a bodybuilding show in the Men's physique Fresno classic setting an example to his clients. After several career changes he found his passion to be as a biomedical engineer where he worked at Doctor's Medical Center and Stanford Healthcare. A husband and father of three, Alex got into real estate to build something lasting for his kids, and his faith and family guide how he treats every client.",
+    "teamBlurb": "Alex is part of The Barragan Team at Intero Real Estate, led by Juan Barragan. You get a new agent's hustle and fast replies, with two decades of team experience behind every deal. Se habla español.",
     "replyPromise": "< 1 hr",
     "interoProfileUrl": "https://www.intero.com"
   },
   "hero": {
-    "eyebrow": "Tracy · Mountain House · The Central Valley",
+    "eyebrow": "Manteca · Tracy · The Central Valley",
     "headline": "Homes worth coming home to.",
     "subtext": "Personal, bilingual representation for buyers and sellers across Tracy — backed by Team Barragan at Intero Real Estate. Se habla español."
   },
   "photos": {
     "hero": "/uploads/hero-home.jpg",
-    "headshot": "/uploads/alex-headshot.jpg",
+    "headshot": "/uploads/alex headshot.png",
     "lifestyle": null,
     "sold": null
   },
@@ -32,6 +32,7 @@
       "sqft": "[X,XXX]",
       "status": "For sale",
       "photo": null,
+      "morePhotos": [],
       "url": "https://www.thebarraganteam.com"
     },
     {
@@ -44,6 +45,7 @@
       "sqft": "[X,XXX]",
       "status": "For sale",
       "photo": null,
+      "morePhotos": [],
       "url": "https://www.thebarraganteam.com"
     },
     {
@@ -56,6 +58,7 @@
       "sqft": "[X,XXX]",
       "status": "Sold",
       "photo": null,
+      "morePhotos": [],
       "url": "https://www.thebarraganteam.com"
     },
     {
@@ -68,6 +71,7 @@
       "sqft": "[X,XXX]",
       "status": "Sold",
       "photo": null,
+      "morePhotos": [],
       "url": "https://www.thebarraganteam.com"
     }
   ],
