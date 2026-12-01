@@ -178,10 +178,8 @@ export default function Story({ s }: { s: Settings }) {
       <section id="who" style={{ ...wrap, padding: "40px 32px 120px", display: "grid", gridTemplateColumns: fit(360), gap: 64, alignItems: "center" }}>
         <div>
           <h2 style={{ ...h2, marginBottom: 28 }}>Built in Manteca.</h2>
-          <p style={{ margin: "0 0 18px", fontSize: 18, lineHeight: 1.7, color: "var(--ink)", opacity: 0.9 }}>{a.bio}</p>
-          <p style={{ margin: "0 0 36px", fontSize: 18, lineHeight: 1.7, color: "var(--muted)" }}>
-            Alex is part of {c.teamName} at {c.brokerageName.replace(" Services", "")}, led by {c.teamLeadName}. You get a new agent&apos;s hustle and fast replies, with two decades of team experience behind every deal. Se habla español.
-          </p>
+          <p style={{ margin: "0 0 18px", fontSize: 18, lineHeight: 1.7, color: "var(--ink)", opacity: 0.9, whiteSpace: "pre-line" }}>{a.bio}</p>
+          {a.teamBlurb && <p style={{ whiteSpace: "pre-line", margin: "0 0 36px", fontSize: 18, lineHeight: 1.7, color: "var(--muted)" }}>{a.teamBlurb}</p>}
           <div style={{ display: "flex", flexWrap: "wrap", gap: 40, marginBottom: 32 }}>
             <div><p style={{ margin: 0, fontSize: 40, color: "var(--accent)" }}>{c.teamYears}</p><p style={{ margin: "4px 0 0", fontSize: 13, color: "var(--muted)" }}>Team experience</p></div>
             <div><p style={{ margin: 0, fontSize: 40, color: "var(--accent)" }}>{c.teamLeadSales}</p><p style={{ margin: "4px 0 0", fontSize: 13, color: "var(--muted)" }}>Homes sold by the team lead, last 5 yrs</p></div>

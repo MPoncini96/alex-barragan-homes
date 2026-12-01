@@ -13,6 +13,7 @@ export const DEFAULT_SETTINGS: Settings = {
     phone: "[(209) XXX-XXXX]",
     email: "[alex@alexbarraganhomes.com]",
     bio: "[Alex's story — two or three sentences on growing up in or around Tracy, why he got into real estate, and how he works with clients.]",
+    teamBlurb: "Alex is part of Team Barragan at Intero Real Estate, led by Juan Barragan. You get a new agent's hustle and fast replies, with two decades of team experience behind every deal. Se habla español.",
     replyPromise: "< 1 hr",
     interoProfileUrl: "https://www.intero.com",
   },

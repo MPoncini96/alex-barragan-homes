@@ -125,9 +125,7 @@ export default function Estate({ s }: { s: Settings }) {
             )}
             <h2 style={{ ...h2, fontSize: 36, marginBottom: 16 }}>About Alex</h2>
             <p style={{ margin: "0 0 16px", fontSize: 17, lineHeight: 1.8, color: "var(--muted)", whiteSpace: "pre-line" }}>{a.bio}</p>
-            <p style={{ margin: "0 0 28px", fontSize: 17, lineHeight: 1.8, color: "var(--muted)" }}>
-              Alex is a member of {c.teamName} at {broker}. The team is led by {c.teamLeadName}, who has closed {c.teamLeadSales} sales over the last five years. Se habla español.
-            </p>
+            {a.teamBlurb && <p style={{ whiteSpace: "pre-line", margin: "0 0 28px", fontSize: 17, lineHeight: 1.8, color: "var(--muted)" }}>{a.teamBlurb}</p>}
             <a href={c.teamUrl} style={{ ...caps, letterSpacing: ".2em" }}>Meet {c.teamName} →</a>
           </div>
           <div style={{ flex: "1 1 340px", maxWidth: 420, border: "1px solid var(--brass)", padding: 16 }}>

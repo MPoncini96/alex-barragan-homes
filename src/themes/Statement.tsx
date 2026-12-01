@@ -98,7 +98,7 @@ export default function Statement({ s }: { s: Settings }) {
           <h2 style={{ ...huge, marginBottom: 24, fontSize: 64, lineHeight: 0.95, letterSpacing: "-.045em" }}>Meet Alex</h2>
           <p style={{ margin: "0 0 16px", fontSize: 20, lineHeight: 1.6, color: "var(--muted)", whiteSpace: "pre-line" }}>{a.bio}</p>
           <p style={{ margin: "0 0 32px", fontSize: 20, lineHeight: 1.6, color: "var(--muted)" }}>
-            Part of {c.teamName} at {broker}, led by {c.teamLeadName}. <a href={c.teamUrl} style={{ fontWeight: 700 }}>Meet the team →</a>
+            {a.teamBlurb || `Part of ${c.teamName} at ${broker}, led by ${c.teamLeadName}.`} <a href={c.teamUrl} style={{ fontWeight: 700 }}>Meet the team →</a>
           </p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 16, borderTop: "3px solid var(--ink)", paddingTop: 24 }}>
             {[[a.replyPromise.replace(/\s/g, ""), "Reply-time promise"], ["EN/ES", "Bilingual service"], [c.teamLeadSales, "Sales by team lead, last 5 yrs"]].map(([b, sm]) => (

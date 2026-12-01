@@ -64,6 +64,8 @@ export type Settings = {
     phone: string;
     email: string;
     bio: string;
+    /** Second About paragraph (team / brokerage). Leave empty to hide. */
+    teamBlurb: string;
     replyPromise: string;
     interoProfileUrl: string;
   };

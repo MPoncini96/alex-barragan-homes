@@ -67,9 +67,7 @@ export default function Noir({ s }: { s: Settings }) {
           <p style={eyebrow}>Meet Alex</p>
           <h2 style={{ ...h2, marginBottom: 28 }}>Local roots. A higher standard of service.</h2>
           <p style={{ margin: "0 0 20px", fontSize: 17, lineHeight: 1.8, color: "var(--muted)", whiteSpace: "pre-line" }}>{a.bio}</p>
-          <p style={{ margin: "0 0 36px", fontSize: 17, lineHeight: 1.8, color: "var(--muted)" }}>
-            Alex is part of {c.teamName} at {c.brokerageName.replace(" Services", "")}, led by {c.teamLeadName}. You get a new agent&apos;s hustle and fast replies, with two decades of team experience behind every deal. Se habla español.
-          </p>
+          {a.teamBlurb && <p style={{ whiteSpace: "pre-line", margin: "0 0 36px", fontSize: 17, lineHeight: 1.8, color: "var(--muted)" }}>{a.teamBlurb}</p>}
           <div style={{ display: "flex", flexWrap: "wrap", gap: 32 }}>
             <a href="#contact" style={{ ...caps, color: "var(--accent)" }}>Work with Alex →</a>
             <a href={c.teamUrl} style={{ ...caps, color: "var(--muted)" }}>Meet {c.teamName} →</a>

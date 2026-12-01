@@ -57,7 +57,8 @@ export default function Valley({ s }: { s: Settings }) {
         <div style={{ flex: "1 1 460px" }}>
           <p style={eyebrow}>Hi, I&apos;m {a.name.split(" ")[0]}</p>
           <h2 style={{ ...h2, fontSize: 54, lineHeight: 1.08, marginBottom: 24 }}>Your neighbor in the real estate business.</h2>
-          <p style={{ margin: "0 0 32px", fontSize: 18, lineHeight: 1.75, color: "var(--muted)", whiteSpace: "pre-line" }}>{a.bio}</p>
+          <p style={{ margin: "0 0 16px", fontSize: 18, lineHeight: 1.75, color: "var(--muted)", whiteSpace: "pre-line" }}>{a.bio}</p>
+          {a.teamBlurb && <p style={{ margin: "0 0 32px", fontSize: 18, lineHeight: 1.75, color: "var(--muted)", whiteSpace: "pre-line" }}>{a.teamBlurb}</p>}
           <div style={{ display: "flex", flexWrap: "wrap", gap: 40 }}>
             {[["EN · ES", "Hablamos español"], [c.teamYears, `${c.teamName} experience`], [c.teamLeadSales, "Sales by team lead, last 5 yrs"]].map(([b, sm]) => (
               <div key={sm}><p style={{ margin: 0, fontFamily: serif, fontSize: 44, color: "var(--accent)" }}>{b}</p><p style={{ margin: "2px 0 0", fontSize: 15, color: "var(--muted)" }}>{sm}</p></div>

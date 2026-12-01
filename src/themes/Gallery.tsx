@@ -135,9 +135,7 @@ export default function Gallery({ s }: { s: Settings }) {
           )}
           <h2 style={{ margin: "0 0 12px", fontSize: 28, fontWeight: 600 }}>About Alex</h2>
           <p style={{ margin: "0 0 16px", fontSize: 18, lineHeight: 1.7, color: "var(--muted)", whiteSpace: "pre-line" }}>{a.bio}</p>
-          <p style={{ margin: "0 0 20px", fontSize: 18, lineHeight: 1.7, color: "var(--muted)" }}>
-            Alex is part of {c.teamName} at {broker}, led by {c.teamLeadName}, so every client gets his full attention plus two decades of team experience. Se habla español.
-          </p>
+          {a.teamBlurb && <p style={{ whiteSpace: "pre-line", margin: "0 0 20px", fontSize: 18, lineHeight: 1.7, color: "var(--muted)" }}>{a.teamBlurb}</p>}
           <a href={c.teamUrl} style={{ fontWeight: 600 }}>Meet {c.teamName} →</a>
         </div>
       </section>
