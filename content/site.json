@@ -24,14 +24,14 @@
   "listings": [
     {
       "id": "l1",
-      "address": "[Street address]",
-      "area": "Tracy Hills",
-      "price": "[$X,XXX,XXX]",
-      "beds": "[X]",
-      "baths": "[X]",
-      "sqft": "[X,XXX]",
+      "address": "9025 Kern Avenue",
+      "area": "Gilroy",
+      "price": "875,000",
+      "beds": "4",
+      "baths": "3",
+      "sqft": "2084",
       "status": "For sale",
-      "photo": null,
+      "photo": "",
       "morePhotos": [],
       "url": "https://www.thebarraganteam.com"
     },
